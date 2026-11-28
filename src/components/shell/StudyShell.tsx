@@ -22,6 +22,7 @@ import { paletteVars, type StudyPalette } from "@/studies/palettes";
 import type { StudyAboutContent } from "./about";
 import { AboutSheet } from "./AboutSheet";
 import { ContributeMenu } from "./ContributeMenu";
+import { OfflineStatus } from "./OfflineStatus";
 import { ToolButton } from "./parts";
 import { ShareButton } from "./ShareButton";
 import styles from "./StudyShell.module.css";
@@ -131,8 +132,9 @@ const panelToggle =
  * to a comfortable size (Tailwind's pointer-coarse).
  *
  * `[` and `]` show and hide the outline and the inspector, and Escape puts a
- * sliding outline away. Every study gets Share and Contribute in the top bar,
- * and About when it passes `about`.
+ * sliding outline away. Every study gets Share and Contribute in the top bar
+ * (and About when it passes `about`), and an "Offline" note at the start of
+ * the status bar while there is no connection.
  */
 export function StudyShell({
   slug,
@@ -460,7 +462,10 @@ export function StudyShell({
       </div>
 
       <footer className="scroll-none flex min-w-0 items-center gap-5 overflow-x-auto border-t border-s-line bg-s-chrome px-3 text-[12px] text-s-muted">
-        <div className="flex shrink-0 items-center gap-5">{status}</div>
+        <div className="flex shrink-0 items-center gap-5">
+          <OfflineStatus />
+          {status}
+        </div>
         <div className="ml-auto flex shrink-0 items-center gap-5">{statusEnd}</div>
       </footer>
     </div>

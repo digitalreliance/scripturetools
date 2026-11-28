@@ -2,9 +2,10 @@
 
 import { useCallback, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Dialog } from "radix-ui";
-import { Flag, Lightbulb, X } from "lucide-react";
+import { CloudOff, Flag, Lightbulb, X } from "lucide-react";
 import { studyIssueUrl } from "@/lib/contribute";
 import { cn } from "@/lib/cn";
+import { useOnline } from "@/lib/offline/client";
 import { paletteVars, type StudyPalette } from "@/studies/palettes";
 import { aboutButton, type StudyAboutContent } from "./about";
 import styles from "./AboutSheet.module.css";
@@ -43,6 +44,7 @@ export function AboutSheet({
   trigger: ReactNode;
 }) {
   const { lede, figure, facts, sections } = content;
+  const online = useOnline();
   const [current, setCurrent] = useState<string | undefined>(sections[0]?.id);
   const scroller = useRef<HTMLDivElement | null>(null);
 
@@ -209,6 +211,12 @@ export function AboutSheet({
                     Every study is open to correction. Tell us about a wrong verse, reference or label, or an idea that
                     would make it better.
                   </p>
+                  {online ? null : (
+                    <p className="mt-2 flex items-start gap-2 text-ui leading-relaxed text-s-muted [&_svg]:size-3.5">
+                      <CloudOff aria-hidden className="mt-0.5 shrink-0" />
+                      You&rsquo;re offline. These links open GitHub, so they need a connection.
+                    </p>
+                  )}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <a
