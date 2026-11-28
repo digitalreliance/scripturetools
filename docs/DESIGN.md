@@ -247,6 +247,12 @@ its main interaction and visible focus, and a touch path through everything
 reader's current choice as `selection`, so that under 1024 px choosing
 something brings up the inspector.
 
+A study that has a **welcome card** shows it every time the study is launched,
+whether or not the reader has been there before: never remember a dismissal in
+`localStorage` or anywhere else. Closing it, pressing Escape or choosing one of
+its actions puts it away for that visit only. Give it a way back from the
+inspector's About tab, and a **More insight** button that opens that tab.
+
 ## Motion
 
 Use `motion` for UI transitions; canvas animation runs on

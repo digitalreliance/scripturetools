@@ -25,7 +25,6 @@ const VIEWS: readonly SegmentedItem<MirrorView>[] = [
   { value: "text", label: "Text", icon: <BookOpen aria-hidden />, hint: "Text (4)" },
 ];
 const VIEW_KEYS = VIEWS.map((v) => v.value);
-const WELCOME_KEY = "scripture:revelation-chiasm:welcome:v1";
 const WALK_STEP_MS = 1200;
 
 const isView = (value: string | null): value is MirrorView => VIEW_KEYS.includes(value as MirrorView);
@@ -100,26 +99,14 @@ export function RevelationMirror({
     return () => window.clearTimeout(id);
   }, []);
 
-  // First visit: introduce the idea once the chart has started drawing.
+  // Every launch: introduce the idea once the chart has started drawing.
+  // Closing the card puts it away for this visit only.
   useEffect(() => {
-    const id = window.setTimeout(() => {
-      try {
-        if (!window.localStorage.getItem(WELCOME_KEY)) setWelcome(true);
-      } catch {
-        setWelcome(true);
-      }
-    }, 900);
+    const id = window.setTimeout(() => setWelcome(true), 900);
     return () => window.clearTimeout(id);
   }, []);
 
-  const dismissWelcome = useCallback(() => {
-    setWelcome(false);
-    try {
-      window.localStorage.setItem(WELCOME_KEY, "1");
-    } catch {
-      // Storage can be unavailable; the card simply returns next visit.
-    }
-  }, []);
+  const dismissWelcome = useCallback(() => setWelcome(false), []);
 
   // "#verse=12:9" (used by search) selects the pair containing that verse.
   useEffect(() => {

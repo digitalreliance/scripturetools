@@ -66,6 +66,8 @@ Read `node_modules/next/dist/docs/` when unsure; this version differs from older
   under `pointer-coarse:`, gate hover with `canHover` (`src/lib/pointer.ts`), give every
   keyboard shortcut a button, pass `selection` to `StudyShell`, and check 1440×900,
   1180×820 and 820×1180. Device thresholds live in `SITE`; `devices.test.ts` keeps CSS in step.
+- A study's welcome card appears every time the study is launched, even for returning readers;
+  never remember its dismissal (see "Studies (micro-apps)" in `docs/DESIGN.md`).
 - Contribute links (GitHub issue forms in `.github/ISSUE_TEMPLATE`) are built in
   `src/lib/contribute.ts`; keep their field ids in step with the forms.
 - The repository's owner is set once, in `SITE.repo` (`src/lib/site.ts`). Docs link to issues
