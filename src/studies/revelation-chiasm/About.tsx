@@ -29,6 +29,7 @@ import {
   type StudyAboutContent,
 } from "@/components/shell/about";
 import { sourceUrl } from "@/lib/contribute";
+import { CreditRequest } from "@/components/primitives/CreditRequest";
 import type { StudySource } from "@/studies/registry";
 import { ChiasmPrimer, CountingFigure, LevelSwatch } from "./AboutFigures";
 import { CENTER_COLOR, COLOR_NAMES, LEVEL_COLORS } from "./colors";
@@ -394,7 +395,7 @@ export function mirrorAbout({
           <AboutCallout icon={<Scale />} title="A proposal, set beside the text">
             <AboutList
               items={[
-                `The pairs come from a printed chart, one reader’s proposal for how Revelation is built. ${payload.source.author ? `It is the work of ${payload.source.author}.` : "Its author has not been identified yet."}`,
+                `The pairs come from a chart gathered from unknown internet sources: one proposal for how Revelation is built.${payload.source.author ? ` It is the work of ${payload.source.author}.` : ""}`,
                 "Others outline Revelation in other ways. Weigh each pair against its verses, which are always shown in full.",
                 "Themes and section names sum up each pair in a few words. They point to the verses; they are not a reading of them.",
                 "Letters and colours follow the chart. They number the levels and carry no meaning of their own.",
@@ -414,7 +415,13 @@ export function mirrorAbout({
                 role: "Structure",
                 label: payload.source.title,
                 href: payload.source.url ?? undefined,
-                note: payload.source.author ? `By ${payload.source.author}.` : payload.source.note,
+                note: payload.source.author ? (
+                  `By ${payload.source.author}.`
+                ) : (
+                  <>
+                    {payload.source.note} <CreditRequest study={{ slug: "revelation-chiasm", title: "Revelation's mirror" }} />
+                  </>
+                ),
               },
               ...sources.map((s) => ({ role: "Text", label: s.label, href: s.href, license: s.license })),
               {

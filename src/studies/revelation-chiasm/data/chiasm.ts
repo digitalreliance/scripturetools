@@ -1,6 +1,6 @@
 /**
  * The chiastic (mirrored) structure of Revelation, from a printed chart
- * supplied by the project owner: 51 nested levels (A … YY) that descend from
+ * gathered from unknown internet sources: 51 nested levels (A … YY) that descend from
  * Revelation 1:1 to a centre at 12:9–10 and climb back out to 22:20.
  *
  * - `sourceLabel` and `printedDistance` are the chart's own words and numbers,
@@ -61,7 +61,7 @@ export const CHART_SOURCE = {
   title: "Chiastic structure of Revelation (chart)",
   author: null as string | null,
   url: null as string | null,
-  note: "Supplied by the project owner. The original author has not been identified yet.",
+  note: "Gathered from unknown internet sources.",
 } as const;
 
 type Side = readonly [ref: string, label: string, sourceLabel: string, printed: string | null, phrases: readonly string[]];

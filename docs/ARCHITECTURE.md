@@ -282,7 +282,7 @@ To keep it there:
 |---|---|---|---|
 | King James Version (1769 text) | eBible.org | Public domain (Crown patent applies in the UK only) | Installed |
 | Cross references (~340,000) | OpenBible.info | CC BY | Installed |
-| Revelation chiasm structure | Chart supplied by the project owner | Attribution being confirmed | Installed |
+| Revelation chiasm structure | Chart gathered from unknown internet sources | Maker unknown; readers are asked to tell us | Installed |
 | Bible places, coordinates | OpenBible.info Bible geocoding | CC BY | Next |
 | Strong's numbers and lexicon | Public domain originals (via Open Scriptures) | Public domain / CC BY-SA for the digitisation | Later |
 | Hebrew and Greek texts | OSHB (Hebrew), SBLGNT (Greek) | CC BY 4.0 | Later |

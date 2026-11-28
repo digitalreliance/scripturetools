@@ -61,6 +61,15 @@ export function studyIssueUrl(
   return newIssueUrl(kind, { title: `${study.title}: `, study: study.title, page: pageUrl });
 }
 
+/**
+ * Where to tell us who made something we credit as unknown: a study's mistake
+ * form, prefilled with the study, or the index's. The request is always the
+ * same plain sentence; see CreditRequest.
+ */
+export function creditRequestUrl(study?: { slug: string; title: string }): string {
+  return study ? studyIssueUrl("mistake", study) : newIssueUrl("mistake", { page: `${SITE.url}/` });
+}
+
 /** Where a study's own code lives. */
 export function studySourcePath(slug: string): string {
   return `src/studies/${slug}`;

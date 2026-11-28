@@ -4,11 +4,12 @@
 
 ## Provenance
 
-A printed chart supplied by the project owner: "the chiastic structure of
-Revelation", 51 nested levels lettered A to Z and AA to YY, descending from
-1:1 to a centre at 12:9–10 and back out to 22:20. **The original author has
-not been identified yet**; the app says so (`CHART_SOURCE`). Fill in
-`CHART_SOURCE.author` and `url` once known.
+A printed chart of "the chiastic structure of Revelation", 51 nested levels
+lettered A to Z and AA to YY, descending from 1:1 to a centre at 12:9–10 and
+back out to 22:20. It was **gathered from unknown internet sources**, and the
+app says so and asks readers to tell us who made it (`CHART_SOURCE`,
+`CreditRequest`). Fill in `CHART_SOURCE.author` and `url`, and change the
+registry credit's `origin`, once the maker is known.
 
 Every line was checked against the image, with the doubtful lines enlarged.
 

@@ -31,9 +31,9 @@ describe("study sources", () => {
     expect(grouped.sort()).toEqual(creditedStudies().map((s) => s.slug).sort());
   });
 
-  it("credits Revelation's mirror with its chart, whose author is not yet known", () => {
+  it("credits Revelation's mirror with its chart as gathered from unknown sources", () => {
     const mirror = STUDIES.find((s) => s.slug === "revelation-chiasm");
     const chart = creditsOf(mirror!).find((c) => c.label.includes("Chiastic structure"));
-    expect(chart?.label).toContain("author has not been identified");
+    expect(chart?.origin).toBe("unknown");
   });
 });

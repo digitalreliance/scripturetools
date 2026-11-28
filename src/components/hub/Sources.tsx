@@ -1,6 +1,7 @@
 import { OfflineCopyStatus } from "@/components/offline/OfflineCopyStatus";
 import { XREFS_CREDIT } from "@/lib/xrefs/credit";
 import { SITE } from "@/lib/site";
+import { CreditRequest } from "@/components/primitives/CreditRequest";
 import { CHART_SOURCE } from "@/studies/revelation-chiasm/data/chiasm";
 
 const link = "underline decoration-paper-line underline-offset-3 transition-colors hover:text-ink hover:decoration-ink-faint";
@@ -44,8 +45,8 @@ export function Sources() {
           <div>
             <dt className="font-semibold">Revelation&rsquo;s mirror</dt>
             <dd className="mt-1.5 text-ink-muted">
-              {CHART_SOURCE.note} Distances are recounted from the KJV and every difference from the chart is listed in the
-              study.
+              {CHART_SOURCE.note} <CreditRequest /> Distances are recounted from the KJV and every difference from the
+              chart is listed in the study.
             </dd>
           </div>
           <div>

@@ -60,6 +60,11 @@ export interface StudySource {
   label: string;
   href?: string;
   license?: string;
+  /**
+   * "unknown" when we don't know who made it: the credit then says it was
+   * gathered from unknown internet sources and asks readers to tell us.
+   */
+  origin?: "unknown";
 }
 
 export interface Study {
@@ -227,7 +232,8 @@ export const STUDIES: readonly Study[] = [
     sources: [KJV_SOURCE],
     credits: [
       {
-        label: `${CHART_SOURCE.title}. ${CHART_SOURCE.note}`,
+        label: CHART_SOURCE.title,
+        origin: "unknown",
       },
     ],
   },

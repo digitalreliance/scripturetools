@@ -4,6 +4,7 @@ import { SiteNav } from "@/components/hub/SiteNav";
 import { KJV_TRANSLATION } from "@/lib/bible/generated/kjv-meta";
 import { cn } from "@/lib/cn";
 import { newIssueUrl } from "@/lib/contribute";
+import { CreditRequest } from "@/components/primitives/CreditRequest";
 import { SITE } from "@/lib/site";
 import { ABOUT_HREF } from "@/lib/routes";
 import { XREFS_CREDIT } from "@/lib/xrefs/credit";
@@ -29,8 +30,13 @@ const SHARED: { name: string; href: string; licence: string; note: string }[] = 
   },
 ];
 
-/** One credit, with its link and licence. A credit without a licence says so rather than guessing. */
-function Credit({ source }: { source: StudySource }) {
+/**
+ * One credit, with its link and licence. A credit without a licence says so
+ * rather than guessing; one whose maker is unknown says where it came from and
+ * asks readers to tell us.
+ */
+function Credit({ source, study }: { source: StudySource; study: Study }) {
+  const unknown = source.origin === "unknown";
   return (
     <li className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-2.5">
       <span className="min-w-0 flex-1 leading-snug">
@@ -41,6 +47,11 @@ function Credit({ source }: { source: StudySource }) {
         ) : (
           source.label
         )}
+        {unknown ? (
+          <span className="mt-1 block text-[13px] text-ink-muted">
+            Gathered from unknown internet sources. <CreditRequest study={{ slug: study.slug, title: study.title }} />
+          </span>
+        ) : null}
       </span>
       <span className={cn("shrink-0 text-[13px]", source.license ? "text-ink-muted" : "text-ink-faint italic")}>
         {source.license ?? "Licence not yet stated"}
@@ -67,7 +78,7 @@ function StudyCredits({ study }: { study: Study }) {
       </div>
       <ul className="divide-y divide-paper-line text-[15px] lg:col-span-8">
         {creditsOf(study).map((source) => (
-          <Credit key={source.label} source={source} />
+          <Credit key={source.label} source={source} study={study} />
         ))}
       </ul>
     </li>

@@ -61,6 +61,12 @@ Read `node_modules/next/dist/docs/` when unsure; this version differs from older
   `<VerseText>`; never `dangerouslySetInnerHTML`.
 - Design tokens live in `src/app/globals.css`; follow `docs/DESIGN.md`.
 - Credit every non-KJV dataset (source and licence) in `docs/data/` and wherever the UI shows it.
+- Never say a chart or dataset was supplied by the project owner, or by any one person, unless it is
+  known to be theirs. Where its maker is unknown, say `Gathered from unknown internet sources.` and
+  use `CreditRequest` (`src/components/primitives/CreditRequest.tsx`), which asks readers to tell us
+  and links to the Contribute form. Mark it with `origin: "unknown"` in the registry's `credits`.
+  `src/lib/__tests__/wording.test.ts` enforces this. When the maker is known, credit them by name
+  with a link.
 - The project's principles come first (README, "The text stays as it is"): never change
   the KJV text, never write commentary or argue for an interpretation, and credit and
   label everything that comes from outside the text.

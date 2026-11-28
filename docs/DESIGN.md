@@ -25,7 +25,8 @@ come from the printed Bible itself.
    `prefers-reduced-motion` everywhere.
 5. **Two keystrokes to anything.** `⌘K` finds studies, books and verse references.
 6. **Show the source.** Every dataset credits its origin and licence where it is
-   shown. Numbers are computed from the installed KJV, not typed in.
+   shown. When the maker is unknown, the credit says so and asks readers to
+   tell us (`CreditRequest`); no study says the project owner supplied it. Numbers are computed from the installed KJV, not typed in.
 
 ## Color
 
