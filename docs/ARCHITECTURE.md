@@ -46,6 +46,7 @@ src/
   app/                 routes only, kept thin
     page.tsx           the hub: cover, contents, thumb index
     about/             the About page
+    sources/           every study's sources and licences (from the registry)
     read/…             (next) the KJV reader, 1,189 prerendered chapter pages
     studies/<slug>/    one route per study
   studies/
