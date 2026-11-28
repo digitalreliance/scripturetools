@@ -73,7 +73,7 @@ Read `node_modules/next/dist/docs/` when unsure; this version differs from older
   `src/components/shell/about.tsx` ("A study's About" in `docs/DESIGN.md`). Lead with what it is
   and why it matters to the reader; quote only exact KJV words, kept in data and tested.
 - A study's welcome card appears every time the study is launched, even for returning readers;
-  never remember its dismissal (see "Studies (micro-apps)" in `docs/DESIGN.md`).
+  never remember its dismissal ("A study's welcome card" in `docs/DESIGN.md`).
 - Contribute links (GitHub issue forms in `.github/ISSUE_TEMPLATE`) are built in
   `src/lib/contribute.ts`; keep their field ids in step with the forms.
 - The repository's owner is set once, in `SITE.repo` (`src/lib/site.ts`). Docs link to issues
