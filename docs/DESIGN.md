@@ -351,6 +351,14 @@ everywhere else. Every card or button that acts on the study closes the sheet
 first. Keys pressed inside the sheet stay there: Space and the arrows scroll
 it, and the study's own shortcuts wait until it closes.
 
+### A study's welcome card
+
+A study that has a **welcome card** shows it every time the study is launched,
+whether or not the reader has been there before: never remember a dismissal in
+`localStorage` or anywhere else. Closing it, pressing Escape or choosing one of
+its actions puts it away for that visit only. Give it a **More insight** button
+that opens the study's About, and a way back to the card from the About.
+
 ## Motion
 
 Use `motion` for UI transitions; canvas animation runs on
