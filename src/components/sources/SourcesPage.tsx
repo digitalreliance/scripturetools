@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/hub/SiteFooter";
 import { SiteNav } from "@/components/hub/SiteNav";
 import { KJV_TRANSLATION } from "@/lib/bible/generated/kjv-meta";
+import { RV1909_TRANSLATION } from "@/lib/bible/generated/rv1909-meta";
 import { cn } from "@/lib/cn";
 import { newIssueUrl } from "@/lib/contribute";
 import { CreditRequest } from "@/components/primitives/CreditRequest";
@@ -21,6 +22,12 @@ const SHARED: { name: string; href: string; licence: string; note: string }[] = 
     href: KJV_TRANSLATION.sourceUrl,
     licence: KJV_TRANSLATION.license,
     note: `The standard 1769 text, from ${KJV_TRANSLATION.source}. Every verse is exactly as published.`,
+  },
+  {
+    name: RV1909_TRANSLATION.name,
+    href: RV1909_TRANSLATION.sourceUrl,
+    licence: RV1909_TRANSLATION.license,
+    note: `The Spanish Bible, quoted on every page in Spanish, from ${RV1909_TRANSLATION.source}. Every verse is exactly as published.`,
   },
   {
     name: XREFS_CREDIT.name,

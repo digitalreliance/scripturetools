@@ -5,6 +5,7 @@ import { CommandPalette } from "@/components/command/CommandPalette";
 import { DeviceBootScript } from "@/components/device/DeviceBootScript";
 import { DeviceGate } from "@/components/device/DeviceGate";
 import { DeviceRoute } from "@/components/device/DeviceRoute";
+import { LocaleRoute } from "@/components/i18n/LocaleRoute";
 import { ServiceWorker } from "@/components/offline/ServiceWorker";
 import { SITE } from "@/lib/site";
 import "./globals.css";
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <CommandPalette />
         <Suspense fallback={null}>
           <DeviceRoute />
+          <LocaleRoute />
         </Suspense>
         <DeviceGate />
         <ServiceWorker />

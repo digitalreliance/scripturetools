@@ -7,7 +7,7 @@ import { CornerDownLeft, Search } from "lucide-react";
 import { Dialog } from "radix-ui";
 import { Kbd } from "@/components/primitives/Kbd";
 import { formatReference } from "@/lib/bible/reference";
-import { ABOUT_HREF, SOURCES_HREF, studyHref } from "@/lib/routes";
+import { ABOUT_HREF, localizedHref, SOURCES_HREF, studyHref, TRANSLATIONS_HREF } from "@/lib/routes";
 import { SITE } from "@/lib/site";
 import { CATEGORIES, STUDIES, getCategory } from "@/studies/registry";
 import { revelationVerse } from "./verse";
@@ -47,7 +47,12 @@ export function CommandDialog({ open, onOpenChange, opener }: CommandDialogProps
   // names a page puts the pages first.
   const pagesFirst = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return q.length >= 2 && ["about", "sources", "licences", SITE.name.toLowerCase()].some((name) => name.startsWith(q));
+    return (
+      q.length >= 2 &&
+      ["about", "sources", "licences", "translations", "languages", "español", "spanish", SITE.name.toLowerCase()].some((name) =>
+        name.startsWith(q),
+      )
+    );
   }, [query]);
 
   const pages = (
@@ -77,6 +82,32 @@ export function CommandDialog({ open, onOpenChange, opener }: CommandDialogProps
           <span className="block truncate text-[12.5px] text-ink-muted">
             Every text, dataset and chart, study by study, with its licence
           </span>
+        </span>
+        <span className="shrink-0 text-[12px] text-ink-muted">Page</span>
+      </Command.Item>
+      <Command.Item
+        value="Translations"
+        keywords={["translations", "languages", "language", "translate", "spanish", "español", "traducciones", "idiomas"]}
+        onSelect={() => go(TRANSLATIONS_HREF)}
+        className={itemClass}
+      >
+        <span className="min-w-0 flex-1">
+          <span className="block font-medium">Translations</span>
+          <span className="block truncate text-[12.5px] text-ink-muted">
+            Which pages are in which language, and how to help translate
+          </span>
+        </span>
+        <span className="shrink-0 text-[12px] text-ink-muted">Page</span>
+      </Command.Item>
+      <Command.Item
+        value="Español: Scripture Tools en español"
+        keywords={["spanish", "español", "espanol", "es", "inicio", "índice"]}
+        onSelect={() => go(localizedHref("/", "es"))}
+        className={itemClass}
+      >
+        <span className="min-w-0 flex-1" lang="es">
+          <span className="block font-medium">{SITE.name} en español</span>
+          <span className="block truncate text-[12.5px] text-ink-muted">El índice, en español</span>
         </span>
         <span className="shrink-0 text-[12px] text-ink-muted">Page</span>
       </Command.Item>

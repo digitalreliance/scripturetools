@@ -1,3 +1,4 @@
+import { LOCALE_INFO, TARGET_LOCALES } from "@/i18n/config";
 import { SITE } from "@/lib/site";
 import { PHONE_PAGE_ATTRIBUTE, PHONE_PAGES } from "./phone-pages";
 import {
@@ -19,6 +20,10 @@ import {
  * Computers get no device attribute. DeviceRoute keeps data-phone-page true as
  * the reader moves between pages.
  *
+ * It also sets <html lang> for a page in another language (/es/…): the root
+ * layout prerenders lang="en" for every page. LocaleRoute keeps it right as
+ * the reader moves between languages.
+ *
  * A device is touch-first when its user agent says phone or tablet (including
  * iPadOS, which reports itself as a Mac), or when it has no fine pointer at all.
  * Touchscreen laptops keep their trackpad, so they count as computers. A
@@ -33,6 +38,8 @@ import {
 export const BOOT_SCRIPT = `(function(){try{
 var d=document.documentElement,ua=navigator.userAgent||"";
 var p=location.pathname,path=p.length>1&&p.charAt(p.length-1)==="/"?p.slice(0,-1):p;
+var seg=path.split("/")[1]||"",langs=${JSON.stringify(Object.fromEntries(TARGET_LOCALES.map((l) => [l, LOCALE_INFO[l].tag])))};
+if(langs.hasOwnProperty(seg))d.setAttribute("lang",langs[seg]);
 var phonePage=${JSON.stringify(PHONE_PAGES)}.indexOf(path)>-1;
 if(phonePage)d.setAttribute(${JSON.stringify(PHONE_PAGE_ATTRIBUTE)},"");
 var mq=function(q){return window.matchMedia&&window.matchMedia(q).matches};

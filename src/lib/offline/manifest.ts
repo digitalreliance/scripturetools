@@ -1,12 +1,15 @@
+import { TARGET_LOCALES } from "@/i18n/config";
+import { hasPage } from "@/i18n/pages";
 import { CHAPTER_ARCS_URL } from "@/lib/xrefs/client";
-import { HOME_HREF, OFFLINE_HREF, studyHref } from "@/lib/routes";
+import { HOME_HREF, localizedHref, OFFLINE_HREF, studyHref } from "@/lib/routes";
 import { liveStudies } from "@/studies/registry";
 
 /** What the service worker keeps on the device for reading without a connection. */
 export interface OfflineManifest {
   /**
-   * Pages kept whole: the index, every live study, and the page the worker
-   * shows, offline, in place of anything else (OFFLINE_HREF).
+   * Pages kept whole: the index, every live study (each in every language it
+   * is translated into), and the page the worker shows, offline, in place of
+   * anything else (OFFLINE_HREF).
    */
   pages: string[];
   /**
@@ -24,8 +27,12 @@ export interface OfflineManifest {
  * when it is opened instead.
  */
 export function offlineManifest(): OfflineManifest {
+  const kept = [HOME_HREF, ...liveStudies().map((study) => studyHref(study.slug))];
+  const translated = TARGET_LOCALES.flatMap((locale) =>
+    kept.filter((page) => hasPage(page, locale)).map((page) => localizedHref(page, locale)),
+  );
   return {
-    pages: [HOME_HREF, ...liveStudies().map((study) => studyHref(study.slug)), OFFLINE_HREF],
+    pages: [...kept, ...translated, OFFLINE_HREF],
     // The cover's cross-reference arcs.
     data: [CHAPTER_ARCS_URL],
   };

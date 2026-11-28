@@ -13,10 +13,16 @@ import { OpenPaletteButton } from "./OpenPaletteButton";
 export function SearchButton({
   tone = "paper",
   collapse = false,
+  label = "Search studies",
+  shortHint = false,
   className,
 }: {
   tone?: "cover" | "paper";
   collapse?: boolean;
+  /** Leave out the ⌘K hint below 1024 px, where a crowded bar needs the room. */
+  shortHint?: boolean;
+  /** The button's words, in the page's language. */
+  label?: string;
   className?: string;
 }) {
   return (
@@ -31,9 +37,9 @@ export function SearchButton({
       )}
     >
       <Search aria-hidden className="size-3.5" />
-      <span className={collapse ? "max-sm:sr-only" : undefined}>Search studies</span>
+      <span className={collapse ? "max-sm:sr-only" : undefined}>{label}</span>
       {/* A keyboard shortcut means nothing to a finger, or beside a lone icon. */}
-      <Kbd className={cn("ml-3 pointer-coarse:hidden", collapse && "max-sm:hidden")}>⌘K</Kbd>
+      <Kbd className={cn("ml-3 pointer-coarse:hidden", collapse && "max-sm:hidden", shortHint && "max-lg:hidden")}>⌘K</Kbd>
     </OpenPaletteButton>
   );
 }

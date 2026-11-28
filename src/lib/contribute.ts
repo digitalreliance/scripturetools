@@ -20,6 +20,7 @@ export const ISSUE_FORMS = {
   mistake: { file: "report-a-mistake.yml", fields: ["study", "page"] },
   idea: { file: "suggest-a-study.yml", fields: ["study", "page"] },
   bug: { file: "something-is-broken.yml", fields: ["page"] },
+  translate: { file: "help-translate.yml", fields: ["language", "page"] },
 } as const;
 
 export type IssueForm = keyof typeof ISSUE_FORMS;
@@ -69,6 +70,9 @@ export function studyIssueUrl(
 export function creditRequestUrl(study?: { slug: string; title: string }): string {
   return study ? studyIssueUrl("mistake", study) : newIssueUrl("mistake", { page: `${SITE.url}/` });
 }
+
+/** The translation guide: how pages are translated, and each language's words. */
+export const TRANSLATING_URL = fileUrl("docs/TRANSLATING.md");
 
 /** Where a study's own code lives. */
 export function studySourcePath(slug: string): string {

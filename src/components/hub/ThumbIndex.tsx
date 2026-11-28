@@ -17,7 +17,7 @@ export interface ThumbTab {
  * tab is pulled out. Below 1024 px the tabs slim down to their names; below
  * 720 px, where the pages need every pixel, they step aside.
  */
-export function ThumbIndex({ tabs }: { tabs: ThumbTab[] }) {
+export function ThumbIndex({ tabs, label = "Sections" }: { tabs: ThumbTab[]; label?: string }) {
   const [current, setCurrent] = useState<string | null>(null);
   const [shown, setShown] = useState(false);
 
@@ -47,7 +47,7 @@ export function ThumbIndex({ tabs }: { tabs: ThumbTab[] }) {
 
   return (
     <nav
-      aria-label="Sections"
+      aria-label={label}
       className={clsx(
         "fixed top-1/2 right-0 z-40 -translate-y-1/2 transition-[opacity,translate] duration-300 ease-out-quint max-[719px]:hidden",
         shown ? "opacity-100" : "pointer-events-none translate-x-6 opacity-0",

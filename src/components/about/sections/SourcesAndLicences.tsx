@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { KJV_TRANSLATION } from "@/lib/bible/generated/kjv-meta";
+import { RV1909_TRANSLATION } from "@/lib/bible/generated/rv1909-meta";
 import { cn } from "@/lib/cn";
 import { fileUrl, REPO_URL } from "@/lib/contribute";
 import { SOURCES_HREF } from "@/lib/routes";
@@ -12,7 +13,7 @@ const link = "underline decoration-paper-line underline-offset-3 transition-colo
 
 /**
  * The README's "Sources and licences", as a short table: the code and the
- * Bible text. Every study's own sources are on the Sources page, which this
+ * Bible text, in English and in Spanish. Every study's own sources are on the Sources page, which this
  * section points to rather than listing.
  */
 export function SourcesAndLicences({ id, number, title }: SectionProps) {
@@ -41,6 +42,18 @@ export function SourcesAndLicences({ id, number, title }: SectionProps) {
         </>
       ),
       licence: KJV_TRANSLATION.license,
+    },
+    {
+      what: "The Bible text in Spanish",
+      source: (
+        <>
+          {RV1909_TRANSLATION.name}, on every page in Spanish, from{" "}
+          <a className={link} href="https://ebible.org/">
+            eBible.org
+          </a>
+        </>
+      ),
+      licence: RV1909_TRANSLATION.license,
     },
   ];
   const studies = creditedStudies().length;

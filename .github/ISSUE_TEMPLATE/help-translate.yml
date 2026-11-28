@@ -1,0 +1,51 @@
+name: Help translate
+description: Offer to translate or review a page or study, correct a translation, or propose a new language.
+title: "Translation: "
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping more people use these tools. Every page is written in English first, then translated as a separate step; the [Translations page](https://scripturetools.vercel.app/translations) shows where each language stands.
+
+        A translation carries the site's words across. The Bible text is never translated here: each language quotes its own public-domain Bible, exactly as published (the King James Version in English, the Reina-Valera 1909 in Spanish). See [the translation guide](https://github.com/digitalreliance/scripturetools/blob/main/docs/TRANSLATING.md).
+
+        Puedes escribir en español. / You can write in Spanish.
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: Which language is this about?
+      placeholder: Español
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page or study
+      description: The address of the page, or its name. Leave empty for a new language.
+      placeholder: https://…/es
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What would you like to do?
+      options:
+        - Correct a word or sentence in a translation
+        - Translate or review a page or study
+        - Propose a new language
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: For a correction, quote what the page says and what it should say. For a new language, say which public-domain Bible it could use, if you know one.
+    validations:
+      required: true
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Our principles
+      options:
+        - label: I understand a translation changes the site's words, never the Bible text, which comes from each language's installed Bible as published.
+          required: true

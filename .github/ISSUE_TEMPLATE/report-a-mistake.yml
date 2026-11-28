@@ -42,5 +42,5 @@ body:
     attributes:
       label: About the Bible text
       options:
-        - label: I understand the site shows the King James Version (1769 standard text) as published, and that only a difference from that text counts as a text mistake.
+        - label: I understand the site shows the King James Version (1769 standard text) in English and the Reina-Valera 1909 in Spanish, each as published, and that only a difference from that text counts as a text mistake.
           required: true

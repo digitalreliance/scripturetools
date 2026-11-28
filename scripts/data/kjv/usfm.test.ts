@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { lexUsfm, parseUsfmBook, readUsfmBookId } from "./usfm";
-import { countWords, validateKjv } from "./validate";
+import fs from "node:fs";
+import path from "node:path";
+import { BOOK_IDS } from "../../../src/lib/bible/canon";
+import { VERSE_COUNTS } from "../../../src/lib/bible/generated/kjv-meta";
+import type { BookText } from "../../../src/lib/bible/types";
+import { countWords, validateBible, validateKjv } from "./validate";
 
 const HEADER = "\\id PSA Psalms\n\\h Psalms\n\\toc1 The Book of Psalms\n\\toc2 Psalms\n\\toc3 Psa\n\\mt1 The Book of Psalms\n";
 
@@ -100,5 +105,21 @@ describe("validation helpers", () => {
 
   it("rejects incomplete data", () => {
     expect(() => validateKjv([])).toThrow(/expected 66 books, got 0/);
+  });
+
+  it("lets another translation leave only its pinned verses empty", () => {
+    // The committed KJV, with Jonah 1:17 emptied the way the RV1909's source empties it.
+    const books = BOOK_IDS.map(
+      (id) => JSON.parse(fs.readFileSync(path.join("public/data/kjv/books", `${id}.json`), "utf8")) as BookText,
+    );
+    books[BOOK_IDS.indexOf("JON")].chapters[0].verses[16].t = "";
+    const options = { name: "Test", verseCounts: VERSE_COUNTS };
+    expect(() => validateKjv(books)).toThrow(/JON 1:17: empty/);
+    expect(validateBible(books, { ...options, emptyVerses: ["JON 1:17"] }).verses).toBe(31_102);
+    expect(() => validateBible(books, { ...options, emptyVerses: ["JON 1:17", "JON 1:16"] })).toThrow(
+      /JON 1:16: listed as empty, but it has text/,
+    );
+    books[BOOK_IDS.indexOf("JON")].chapters[0].verses.pop();
+    expect(() => validateBible(books, { ...options, emptyVerses: [] })).toThrow(/JON 1: 16 verses; expected 17/);
   });
 });

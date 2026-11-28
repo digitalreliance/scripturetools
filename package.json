@@ -21,8 +21,11 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "data:kjv": "tsx scripts/data/kjv.ts",
+    "data:rv1909": "tsx scripts/data/rv1909.ts",
     "data:xrefs": "tsx scripts/data/xrefs.ts",
-    "data": "npm run data:kjv && npm run data:xrefs",
+    "data": "npm run data:kjv && npm run data:rv1909 && npm run data:xrefs",
+    "i18n": "tsx scripts/i18n.ts",
+    "i18n:lock": "tsx scripts/i18n.ts lock",
     "docs:studies": "tsx scripts/docs/studies.ts",
     "docs:shots": "tsx scripts/docs/shots.ts"
   },

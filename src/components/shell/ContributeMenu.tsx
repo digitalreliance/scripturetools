@@ -62,9 +62,9 @@ export function ContributeMenu({ slug, title }: { slug: string; title: string })
 
 /**
  * The hub's colours for the menu, as the --s-* variables a study's palette
- * would set: the dark cover, or the paper pages.
+ * would set: the dark cover, or the paper pages. The language menu uses them too.
  */
-const TONES = {
+export const TONES = {
   cover: {
     "--s-raised": "var(--color-cover-raised)",
     "--s-canvas": "rgb(242 238 230 / 0.07)",
@@ -81,7 +81,7 @@ const TONES = {
   },
 } as const satisfies Record<string, Record<`--s-${string}`, string>>;
 
-const siteTriggerTones = {
+export const siteTriggerTones = {
   cover:
     "text-cover-muted hover:bg-cover-ink/[0.06] hover:text-cover-ink data-[state=open]:bg-cover-ink/[0.08] data-[state=open]:text-cover-ink",
   paper: "text-ink-muted hover:bg-paper-sunk hover:text-ink data-[state=open]:bg-paper-sunk data-[state=open]:text-ink",
@@ -97,16 +97,23 @@ export function SiteContributeMenu({
   tone = "paper",
   collapse = false,
   className,
+  labels = SITE_CONTRIBUTE_LABELS,
+  page = `${SITE.url}/`,
 }: {
   tone?: "cover" | "paper";
   collapse?: boolean;
   className?: string;
+  /** The menu's words, in the page's language (the site messages' `contribute` and `nav.contribute`). */
+  labels?: SiteContributeLabels;
+  /** The page the issue forms name: the index unless another is given. */
+  page?: string;
 }) {
-  const page = `${SITE.url}/`;
+  const frame = { github: labels.github, offline: labels.offline, newTab: labels.newTab };
   return (
     <MenuFrame
       style={TONES[tone] as CSSProperties}
       width={320}
+      labels={frame}
       trigger={
         <button
           type="button"
@@ -118,15 +125,13 @@ export function SiteContributeMenu({
           )}
         >
           <GitHubMark className="size-[15px]" />
-          <span className={collapse ? "max-sm:sr-only" : undefined}>Contribute</span>
+          <span className={collapse ? "max-sm:sr-only" : undefined}>{labels.trigger}</span>
         </button>
       }
       header={
         <DropdownMenu.Label className="px-2.5 pt-2 pb-2.5">
-          <span className="block text-ui font-medium text-s-ink">{SITE.name} is free and open source</span>
-          <span className="mt-1 block text-[12px] leading-[1.45] text-s-muted">
-            Its code and data are public, so anyone can check the work or help build it.
-          </span>
+          <span className="block text-ui font-medium text-s-ink">{labels.heading}</span>
+          <span className="mt-1 block text-[12px] leading-[1.45] text-s-muted">{labels.lede}</span>
         </DropdownMenu.Label>
       }
       headerRule
@@ -134,24 +139,71 @@ export function SiteContributeMenu({
       <MenuLink
         href={newIssueUrl("mistake", { page })}
         icon={<Flag aria-hidden />}
-        label="Report a mistake"
-        hint="A wrong verse, reference or label"
+        label={labels.mistake}
+        hint={labels.mistakeHint}
+        newTab={labels.newTab}
       />
       <MenuLink
         href={newIssueUrl("idea", { page })}
         icon={<Lightbulb aria-hidden />}
-        label="Suggest a study"
-        hint="An idea for something to draw"
+        label={labels.idea}
+        hint={labels.ideaHint}
+        newTab={labels.newTab}
       />
       <MenuLink
         href={CONTRIBUTING_URL}
         icon={<BookOpenText aria-hidden />}
-        label="Read the contributing guide"
-        hint="What we accept, and how to start"
+        label={labels.guide}
+        hint={labels.guideHint}
+        newTab={labels.newTab}
       />
     </MenuFrame>
   );
 }
+
+/** The project menu's words. Pages pass their language's; these are the English. */
+export interface SiteContributeLabels {
+  trigger: string;
+  heading: string;
+  lede: string;
+  mistake: string;
+  mistakeHint: string;
+  idea: string;
+  ideaHint: string;
+  guide: string;
+  guideHint: string;
+  github: string;
+  offline: string;
+  newTab: string;
+}
+
+const SITE_CONTRIBUTE_LABELS: SiteContributeLabels = {
+  trigger: "Contribute",
+  heading: `${SITE.name} is free and open source`,
+  lede: "Its code and data are public, so anyone can check the work or help build it.",
+  mistake: "Report a mistake",
+  mistakeHint: "A wrong verse, reference or label",
+  idea: "Suggest a study",
+  ideaHint: "An idea for something to draw",
+  guide: "Read the contributing guide",
+  guideHint: "What we accept, and how to start",
+  github: "Open the project on GitHub",
+  offline: "You’re offline. These links open GitHub, so they need a connection.",
+  newTab: "(opens GitHub in a new tab)",
+};
+
+/** The words MenuFrame itself shows. */
+interface FrameLabels {
+  github: string;
+  offline: string;
+  newTab: string;
+}
+
+const FRAME_LABELS: FrameLabels = {
+  github: SITE_CONTRIBUTE_LABELS.github,
+  offline: SITE_CONTRIBUTE_LABELS.offline,
+  newTab: SITE_CONTRIBUTE_LABELS.newTab,
+};
 
 /** Trigger, header, the menu's own links, then the project on GitHub. */
 function MenuFrame({
@@ -161,6 +213,7 @@ function MenuFrame({
   onOpen,
   style,
   width = 296,
+  labels = FRAME_LABELS,
   children,
 }: {
   trigger: ReactNode;
@@ -170,6 +223,7 @@ function MenuFrame({
   onOpen?: () => void;
   style?: CSSProperties;
   width?: number;
+  labels?: FrameLabels;
   children: ReactNode;
 }) {
   return (
@@ -193,14 +247,15 @@ function MenuFrame({
         >
           {header}
           {headerRule ? <DropdownMenu.Separator className="mx-1 mb-1.5 h-px bg-s-line" /> : null}
-          <OfflineNote />
+          <OfflineNote text={labels.offline} />
           {children}
           <DropdownMenu.Separator className="mx-1 my-1.5 h-px bg-s-line" />
           <MenuLink
             href={REPO_URL}
             icon={<GitHubMark />}
-            label="Open the project on GitHub"
+            label={labels.github}
             hint={`${SITE.repo.owner}/${SITE.repo.name}`}
+            newTab={labels.newTab}
           />
         </DropdownMenu.Content>
       </DropdownMenu.Root>
@@ -209,18 +264,30 @@ function MenuFrame({
 }
 
 /** Every link here opens GitHub; offline, say so before the reader tries one. */
-function OfflineNote() {
+function OfflineNote({ text }: { text: string }) {
   const online = useOnline();
   if (online) return null;
   return (
     <p className="mx-1 mb-1.5 flex items-start gap-2 rounded-control bg-s-canvas px-2.5 py-2 text-[12px] leading-[1.45] text-s-muted [&_svg]:size-3.5">
       <CloudOff aria-hidden className="mt-px shrink-0" />
-      You&rsquo;re offline. These links open GitHub, so they need a connection.
+      {text}
     </p>
   );
 }
 
-function MenuLink({ href, icon, label, hint }: { href: string; icon: ReactNode; label: string; hint?: string }) {
+function MenuLink({
+  href,
+  icon,
+  label,
+  hint,
+  newTab = FRAME_LABELS.newTab,
+}: {
+  href: string;
+  icon: ReactNode;
+  label: string;
+  hint?: string;
+  newTab?: string;
+}) {
   return (
     <DropdownMenu.Item asChild>
       <a
@@ -235,7 +302,7 @@ function MenuLink({ href, icon, label, hint }: { href: string; icon: ReactNode; 
           {hint ? <span className="mt-0.5 block truncate text-[12px] text-s-muted">{hint}</span> : null}
         </span>
         <ArrowUpRight aria-hidden className="mt-px shrink-0 text-s-muted opacity-0 group-data-[highlighted]:opacity-100" />
-        <span className="sr-only">(opens GitHub in a new tab)</span>
+        <span className="sr-only">{newTab}</span>
       </a>
     </DropdownMenu.Item>
   );

@@ -2,8 +2,9 @@
 
 Scripture Tools is one index page that opens onto many small, self-contained
 "studies": interactive maps, diagrams, timelines and symbol guides, each built
-on the public-domain King James text. This document records the stack, how the
-pieces fit, and why.
+on the public-domain King James text, and translated, page by page, into other
+languages on their own public-domain Bibles (Spanish: the Reina-Valera 1909).
+This document records the stack, how the pieces fit, and why.
 
 ## The stack
 
@@ -27,13 +28,15 @@ pieces fit, and why.
 ## How the pieces fit
 
 ```
- eBible.org (KJV, USFM)        OpenBible.info (cross refs)       future: places, Strong's…
+ eBible.org (KJV, RV1909, USFM)  OpenBible.info (cross refs)     future: places, Strong's…
           │                              │                                 │
           ▼                              ▼                                 ▼
   scripts/data/kjv.ts           scripts/data/xrefs.ts              scripts/data/<name>.ts
+  scripts/data/rv1909.ts
           │   download → parse → validate → write (fails loudly on bad counts)
           ▼
   public/data/kjv/books/REV.json    public/data/xrefs/…    (committed, served by the CDN)
+  public/data/rv1909/books/REV.json
           │                                   │
           ├── build time: src/lib/*/server.ts (readFileSync) → prerendered HTML
           └── in the browser: src/lib/*/client.ts (fetch, memoised) → interactive views
@@ -47,6 +50,8 @@ src/
     page.tsx           the hub: cover, contents, thumb index
     about/             the About page
     sources/           every study's sources and licences (from the registry)
+    translations/      which pages are in which language (from src/i18n)
+    es/                the Spanish routes: /es, /es/translations, later /es/studies/<slug>
     read/…             (next) the KJV reader, 1,189 prerendered chapter pages
     studies/<slug>/    one route per study
   studies/
@@ -67,8 +72,11 @@ src/
     xrefs/             cross-reference loaders
     offline/           what the service worker keeps, and the browser's side of it
     hooks/             shared hooks (hash state)
-    routes.ts          every internal URL
+    routes.ts          every internal URL, in every language (localizedHref)
+  i18n/                languages: locales, each translated surface's messages, book names,
+                       the record of the English each translation came from, and its status
 scripts/data/          dataset pipelines
+scripts/i18n.ts        npm run i18n: where translations stand; i18n:lock records them
 public/data/           generated datasets
 public/sw.js           the service worker: offline reading
 docs/                  this file, DESIGN.md, data/ (sources and licences)
@@ -104,7 +112,10 @@ A study (micro-app) is a feature folder plus a thin route. To add one:
    after it loads (rather than reading it at build time), add the dataset to
    `offlineManifest()` in `src/lib/offline/manifest.ts` so it opens offline too. (`SITE.showPlannedStudies` in `src/lib/site.ts` controls
    whether planned studies are listed at all.)
-8. Later, when a change is worth a second look (a new view, more data, not a fix), set
+8. Leave translation for its own piece of work: build the study in English only, and end
+   with the prompt that hands it to a new session (`npm run i18n -- prompt <slug>`). See
+   **Languages** below and `docs/TRANSLATING.md`.
+9. Later, when a change is worth a second look (a new view, more data, not a fix), set
    `updated` to that day. The hub's carousel shows the `SITE.recentStudyCount` (five) most
    recently released or updated studies, newest first (`recentStudies` in the registry).
 
@@ -213,6 +224,44 @@ open `/about`, wait for "Saved on this device" under "Works offline", then turn 
 the developer tools (or stop the server) and reload. Development builds
 don't save anything.
 
+## Languages
+
+English is the source language; every other language is translated page by
+page, as its own piece of work, and kept in step with the English it came from.
+The full guide is [TRANSLATING.md](TRANSLATING.md).
+
+- **Addresses.** English has no prefix; another language has its code:
+  `/es`, `/es/translations`, `/es/studies/<slug>`. A page exists in a language
+  only once it is translated (`TRANSLATED_PAGES`, `src/i18n/pages.ts`); each
+  translated page has one component that takes `locale` and one thin route
+  file per language. Pages carry `hreflang` alternates (`localeMetadata`).
+- **Words.** A translated surface keeps its words in messages:
+  `src/i18n/messages/<surface>/en.ts` (the source) and `es.ts` (typed
+  `Translation<typeof en>`, so a missing key fails the build). The study
+  catalogue's English is the registry itself; book names are in
+  `src/i18n/books/`. Server components read messages; client components get
+  their words as props, so no page ships another language's words.
+- **The Bible.** Each language quotes its own public-domain Bible, installed
+  by the same pipeline as the KJV and sharing its numbering:
+  `localeBible(locale)` and the loaders' `translation` argument
+  (`readPassage(ref, "RV1909")`).
+- **Staying in step.** `src/i18n/locks/<locale>.json` records the English
+  each translated line came from. When the English changes, the translations
+  test lists every line to update; `npm run i18n:lock -- <locale>` records
+  them once updated. `src/i18n/status.ts` works out each surface's status from
+  the same files, for `npm run i18n` and the Translations page.
+- **Choosing a language.** The language menu (`LanguageMenu`) sits in the
+  site's navigation and every study's top bar. It lists every language; those
+  the page is in lead there, keeping the hash, and the rest say they aren't
+  translated yet.
+- **`<html lang>`.** One root layout prerenders `lang="en"`. The boot script
+  sets the page's language before the first paint, `LocaleRoute` keeps it
+  right on client-side navigation, and `src/app/es/layout.tsx` marks the
+  content `lang="es"` for anything that reads the HTML without scripts.
+- **Offline and phones.** The offline copy keeps each kept page in every
+  language it is translated into, and the phone pages include their
+  translations.
+
 ## Budgets
 
 - Hub: under 170 KB of compressed JavaScript before interaction, measured as
@@ -281,6 +330,7 @@ To keep it there:
 | Content | Source | Licence | Status |
 |---|---|---|---|
 | King James Version (1769 text) | eBible.org | Public domain (Crown patent applies in the UK only) | Installed |
+| Reina-Valera 1909 (Spanish) | eBible.org | Public domain | Installed |
 | Cross references (~340,000) | OpenBible.info | CC BY | Installed |
 | Revelation chiasm structure | Chart gathered from unknown internet sources | Maker unknown; readers are asked to tell us | Installed |
 | Bible places, coordinates | OpenBible.info Bible geocoding | CC BY | Next |
@@ -304,8 +354,9 @@ Every dataset gets a note in `docs/data/` and an on-screen credit wherever it ap
    Postgres from the Vercel Marketplace); an editor-friendly CMS if non-developers
    write studies (MDX in the repo until then); an "ask about this passage" helper
    that answers only from the KJV and the study's data, with citations.
-4. **After that:** original-language interlinears, more translations, other
-   languages. Once the reader exists, a choice to keep the whole KJV (about
+4. **After that:** original-language interlinears, more translations, and each
+   page and study in Spanish (and other languages as contributors offer them),
+   one at a time. Once the reader exists, a choice to keep the whole KJV (about
    5 MB) on the device for reading offline.
 
 ## Decisions
@@ -329,5 +380,19 @@ Every dataset gets a note in `docs/data/` and an on-screen credit wherever it ap
   deploy; the saved copy is for when there is no connection, or none worth
   waiting 3 s for. Serving the copy first would be faster on a good
   connection but would show the previous deploy until the next visit.
+- **One root layout for every language, over one per language.** A root
+  layout per language (route groups) would prerender the right `<html lang>`,
+  but needs the experimental `global-not-found` for the 404 page and turns
+  every move between languages into a full reload; a top-level `[locale]`
+  segment would render unknown addresses on demand instead of from the CDN.
+  So `/es/…` routes sit under the one layout, and the boot script sets `lang`
+  before the first paint, as it already sorts the device.
+- **Translations checked against the English they came from.** A translation
+  records each English line it translated (`src/i18n/locks/`), and the tests
+  fail when one changes. A change to a translated page then carries into every
+  language in the same piece of work, instead of drifting until someone
+  notices. New pages and studies don't wait for translations at all.
+- **The Reina-Valera 1909 over the 1960.** The 1960 is under copyright; the
+  1909 is public domain, like the KJV, and its direct predecessor.
 - **MapLibre over Mapbox or Cesium.** No keys or metered billing; Cesium's globe
   and terrain are more than a Bible atlas needs.

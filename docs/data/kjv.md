@@ -149,7 +149,8 @@ npm run data:kjv -- --allow-new-source  # build from an archive whose SHA-256 di
 ```
 
 The script (`scripts/data/kjv.ts`, with its parser, validator and writers in
-`scripts/data/kjv/`) downloads the archive into the gitignored `.cache/` and checks
+`scripts/data/kjv/` and the steps it shares with every translation in
+`scripts/data/lib/bible.ts`) downloads the archive into the gitignored `.cache/` and checks
 the SHA-256 against the pin. It parses only the 66 canonical books. The parser
 handles every marker in the source explicitly and fails with file and line on
 anything else. It then validates the result and writes only the files whose

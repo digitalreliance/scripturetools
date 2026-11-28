@@ -98,10 +98,12 @@ single accented word inside a headline, no `→` glued to button text, no
 - Hub: the **cover** (dark hero with the cross-reference arcs) opens onto the
   **pages** (paper). The contents of the pages are navigated by a **thumb index**
   fixed to the right edge: one tab per category, the current one pulled out.
-- The cover's **navigation** (`SiteNav`, shared by the index and the About
-  page) is one row of 36 px controls on the control radius, every item on one
-  centre line: the wordmark (home), then Studies, **About** and
-  **Contribute**, a hairline, and Search. The page the reader is on is marked
+- The cover's **navigation** (`SiteNav`, shared by the index and the About,
+  Sources and Translations pages) is one row of 36 px controls on the control
+  radius, every item on one centre line: the wordmark (home), then Studies,
+  **About** and **Contribute**, a hairline, Search, and the **language menu**
+  (the page's language by name, with the translate mark; only the mark under
+  1024 px). The page the reader is on is marked
   in ink with a hairline under it. Off the index, Studies leads back to the
   contents there. Sources has no place in the bar: the footer, the About
   page and the search palette lead to `/sources`. Contribute is the same
@@ -113,10 +115,11 @@ single accented word inside a headline, no `→` glued to button text, no
   palette). Planned studies appear as compact contents rows. Hierarchy comes from
   status, not from identical cards.
 - The pages end with the hub's only footer, one quiet row: the wordmark (back to the cover), All studies,
-  About, Sources (`/sources`, every credit), Contribute, Report a mistake, then X and GitHub, the
-  copyright and *Soli Deo Gloria* (linked to Psalm 115:1). In a window too
-  narrow for one row, X, GitHub and the copyright wrap to a second row,
-  right-aligned; links never break mid-phrase. The About page ends with the
+  About, Sources (`/sources`, every credit), Translations (`/translations`), Contribute, Report a
+  mistake, then X and GitHub, the copyright and *Soli Deo Gloria* (linked to Psalm 115:1, the verse
+  in the page's Bible as its title). In a window too narrow for one row, X, GitHub and the copyright
+  wrap to a second row, right-aligned; below 1024 px the links wrap too, each whole; links never
+  break mid-phrase. The About page ends with the
   same footer. Studies have no footer; their way in is the Contribute menu.
 - Under the cover, a **carousel** presents the newest live studies (up to
   `SITE.recentStudyCount`, five; most recently released or updated first) one
@@ -184,8 +187,9 @@ splitting the screen never changes the answer:
 | Phone | touch-first, shorter side under 600 px, even held sideways | the index, laid out for a phone; on a study, the device gate (`html[data-device="phone"]`) |
 
 Pages a phone can browse are listed in `PHONE_PAGES`
-(`src/components/device/phone-pages.ts`); today that is the index, the About
-page and the offline page. While one is on screen, `<html>` carries
+(`src/components/device/phone-pages.ts`); today that is the index, the About,
+Sources and Translations pages and the offline page, each in every language
+it is translated into. While one is on screen, `<html>` carries
 `data-phone-page` (set by the boot script on first load and by `DeviceRoute`
 as the reader moves between pages), and the gate stays away. A new page that
 works at phone width joins the list; a study never does.
@@ -206,12 +210,18 @@ widening it brings everything back as it was. The index fits any width.
   choosing something brings it up. A wide inspector can lay content side by
   side (`@container/inspector`), as Revelation's mirror does with a pair's two
   halves.
+- **Under 1024 px**: the navigation's language menu shows only its mark, and
+  Search drops its ⌘K hint.
+- **Under 768 px**: the navigation leaves out Studies (the cover's "Browse
+  studies" and the footer's All studies do its job), and the footer's links
+  wrap.
 - **Under 720 px**: the thumb index steps aside, and top-bar buttons with a
   `shortLabel` show only their icons.
-- **Under 640 px** (a phone, on the index and About only): one column with
-  20 px gutters. The cover's navigation keeps Studies and About and shows
-  Contribute and Search as icons (under 390 px the wordmark drops its mark to
-  make room); its two buttons stack full width; under the cross-reference
+- **Under 640 px** (a phone, on the index and the other phone pages): one
+  column with 20 px gutters. The cover's navigation keeps About and shows
+  Contribute, Search and the language menu as icons (under 390 px the
+  wordmark drops its mark to make room, and under 360 px About leaves for the
+  footer); its two buttons stack full width; under the cross-reference
   figure a colour key names the canon groups, since the bands are too narrow
   to label; study rows use smaller thumbnails; the footer stacks.
 
@@ -297,8 +307,11 @@ Every study renders inside `StudyShell` (`src/components/shell`):
 Under 1024 px the same frame rearranges (see **Desk and iPad**): the outline
 slides over the canvas and the inspector moves beneath it.
 
-The top bar always ends with **About** (when the study passes one; see
-below), **Share** and **Contribute**, before the inspector toggle. Share sends a link to the exact view, hash included: the
+The top bar always ends with the **language menu**, **About** (when the study
+passes one; see below), **Share** and **Contribute**, before the inspector
+toggle. The language menu names the study's language (only its mark under
+1024 px) and lists every language: the ones the study is translated into lead
+there, on the same view; the others say "Not translated yet". Share sends a link to the exact view, hash included: the
 share sheet under a finger, the clipboard elsewhere. **Contribute** is
 rendered by `StudyShell` from the study's `slug`. It offers to report a mistake or suggest an
 improvement (a GitHub issue prefilled with the study and the exact view, hash
@@ -361,6 +374,36 @@ whether or not the reader has been there before: never remember a dismissal in
 `localStorage` or anywhere else. Closing it, pressing Escape or choosing one of
 its actions puts it away for that visit only. Give it a **More insight** button
 that opens the study's About, and a way back to the card from the About.
+
+## Languages
+
+The site is written in English and translated page by page
+(`docs/TRANSLATING.md`). A reader in another language should always know what
+they are reading and never be stranded:
+
+- **The language menu**, in the navigation and every study's top bar, names
+  each language in itself ("English", "Español"), the page's language ticked.
+  A language the page isn't in yet stays listed, dimmed, with "Not translated
+  yet"; the menu ends with the way to the Translations page.
+- **"In English".** Where a page in another language offers a study or page
+  that isn't translated yet, it says so before the reader goes: a quiet tag on
+  paper ("En inglés", `InEnglishTag`), or on the cover's filled button. The
+  study keeps its English name in the contents until it is translated. Links
+  to English pages carry `hrefLang="en"`.
+- **Words, not just strings.** Numbers, dates, book names and references
+  follow the language (31.102; 25 de noviembre de 2026; Salmo 115:1), and
+  every verse comes from that language's Bible. Spanish runs about a fifth
+  longer than English: let labels wrap between items, never inside one, and
+  check every translated page at the usual sizes.
+- **The Translations page** (`/translations`, and in every language it is
+  translated into) is a table of every part of the site against every
+  language. Its marks use ink, not colour: a filled dot when translated, a
+  ring when the English changed after translation ("Needs an update"), a half
+  dot when partly translated, a hollow dot when not started, a muted dot for
+  the English source. A translated cell links to that page in that language.
+  On a phone the English column, the same in every row, steps aside. Below
+  the table: the Bible each language quotes, how translation works, and how to
+  help.
 
 ## Motion
 

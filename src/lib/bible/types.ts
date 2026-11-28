@@ -13,11 +13,15 @@ import type { BookId } from "./canon";
  */
 export type MarkedText = string;
 
-/** One verse of `public/data/kjv/books/{ID}.json`. */
+/** One verse of `public/data/{translation}/books/{ID}.json` (KJV: `public/data/kjv/…`). */
 export interface Verse {
   /** Verse number, 1-based. */
   n: number;
-  /** Verse text with inline markup (see `MarkedText`). */
+  /**
+   * Verse text with inline markup (see `MarkedText`). Always present in the
+   * KJV. In another translation it is "" where its source leaves the verse
+   * empty (`BibleIndex.emptyVerses`).
+   */
   t: MarkedText;
   /**
    * 1 when a paragraph starts at this verse: a paragraph marker or pilcrow in
@@ -97,8 +101,11 @@ export interface KjvTotals {
   words: number;
 }
 
+/** The Bible translations installed in public/data, one per language. */
+export type TranslationId = "KJV" | "RV1909";
+
 export interface TranslationInfo {
-  id: "KJV";
+  id: TranslationId;
   name: string;
   edition: string;
   license: string;
@@ -108,11 +115,20 @@ export interface TranslationInfo {
   sha256: string;
 }
 
-/** `public/data/kjv/index.json`. */
+/** `public/data/kjv/index.json`, and the same file for every other translation. */
 export interface KjvIndex {
   schemaVersion: number;
   translation: TranslationInfo & { generatedAt: string };
   /** `chapters` holds the verse count of each chapter; `words` counts verse text only. */
   books: { id: BookId; chapters: number[]; words: number }[];
   totals: KjvTotals;
+  /**
+   * Verses the source leaves empty, as "NUM 12:16" (never in the KJV). A
+   * source that numbers verses differently, fitted to the KJV's numbering,
+   * leaves these slots blank and joins their words to a neighbouring verse.
+   */
+  emptyVerses?: string[];
 }
+
+/** Any installed translation's index.json. */
+export type BibleIndex = KjvIndex;

@@ -17,9 +17,10 @@ it, or speak for it. Please read these three commitments before anything else;
 every contribution is reviewed against them.
 
 1. **The text is never changed.** The site shows the King James Version, the
-   standard 1769 text, exactly as published. It is generated from
-   [eBible.org](https://ebible.org/) by `npm run data:kjv` and guarded by
-   tests. Nobody edits it by hand, and no study may paraphrase, abridge,
+   standard 1769 text, exactly as published (and, on its Spanish pages, the
+   Reina-Valera 1909, likewise). It is generated from
+   [eBible.org](https://ebible.org/) by `npm run data:kjv` (and
+   `npm run data:rv1909`) and guarded by tests. Nobody edits it by hand, and no study may paraphrase, abridge,
    modernise or reorder it.
 2. **Show, don't teach.** A study shows what is in the text and where: counts,
    distances, sequences, places, connections. It does not argue for a
@@ -83,6 +84,7 @@ You don't need to write code.
 | Report a wrong verse, number, label or place | [Report a mistake](../../issues/new?template=report-a-mistake.yml). Use the **Contribute** button in a study to fill in the study and your exact view. |
 | Suggest a new study or an improvement | [Suggest a study](../../issues/new?template=suggest-a-study.yml) |
 | Report something broken | [Something is broken](../../issues/new?template=something-is-broken.yml) |
+| Translate, review a translation, or propose a language | [Help translate](../../issues/new?template=help-translate.yml), and read [docs/TRANSLATING.md](docs/TRANSLATING.md) |
 | Fix a bug or build a study | Read on |
 
 Look for issues labelled **good first issue** if you'd like somewhere to start.
@@ -137,6 +139,10 @@ The essentials:
 - **Internal links** are built with `src/lib/routes.ts`.
 - **Every non-KJV dataset** is credited in `docs/data/` and wherever the
   interface shows it.
+- **Languages.** Everything is written in English first. A translated page
+  keeps its words in `src/i18n/messages/` (or its study's `i18n/`), quotes its
+  language's own Bible (the Reina-Valera 1909 in Spanish), and is checked
+  against the English it came from. See [docs/TRANSLATING.md](docs/TRANSLATING.md).
 
 ### Adding a study
 
@@ -155,6 +161,9 @@ The essentials:
    (`npm run build && npm start`), run `npm run docs:shots` for its picture (it also
    refreshes the README's cover),
    then `npm run docs:studies`. A test fails until both are up to date.
+8. Build it in English only. Translating it is a separate contribution, by you
+   or someone else, following [docs/TRANSLATING.md](docs/TRANSLATING.md);
+   `npm run i18n -- prompt <slug>` describes the task.
 
 ## Pull requests
 

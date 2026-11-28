@@ -2,6 +2,9 @@
 
 import { clsx } from "clsx";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import type { Locale } from "@/i18n/config";
+import { fill, formatNumber } from "@/i18n/format";
+import type { HomeMessages } from "@/i18n/messages";
 import { BOOKS } from "@/lib/bible/canon";
 import { VERSE_COUNTS } from "@/lib/bible/generated/kjv-meta";
 import { loadChapterArcs } from "@/lib/xrefs/client";
@@ -36,10 +39,19 @@ const chapterNumber = (() => {
   return out;
 })();
 
+/**
+ * The figure's words, in the page's language (the index's messages, `arcs`),
+ * and, for a language other than English, the 66 books' names and the word
+ * for one psalm. Passed in by the server, so no language's words but the
+ * page's are sent.
+ */
+export type ArcsLabels = HomeMessages["arcs"] & { books?: readonly string[]; psalm?: string };
+
 /** "Isaiah 53"; a single psalm is "Psalm 119", not "Psalms 119". */
-const chapterName = (index: number) => {
+const chapterName = (index: number, labels: ArcsLabels) => {
   const book = BOOKS[chapterBook[index]];
-  return `${book.id === "PSA" ? "Psalm" : book.name} ${chapterNumber[index]}`;
+  const name = book.id === "PSA" ? (labels.psalm ?? "Psalm") : (labels.books?.[chapterBook[index]] ?? book.name);
+  return `${name} ${chapterNumber[index]}`;
 };
 
 /** The offscreen canvas that caches every arc, created once and resized as needed. */
@@ -67,7 +79,7 @@ interface BookStats {
  * then light keeps reading through them, Genesis to Revelation and round
  * again (`arc-light.ts`).
  */
-export function CrossReferenceArcs() {
+export function CrossReferenceArcs({ locale, labels }: { locale: Locale; labels: ArcsLabels }) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const arcsLayer = useRef<HTMLCanvasElement | null>(null);
@@ -389,20 +401,18 @@ export function CrossReferenceArcs() {
   const readout = ((): { title: string; rows: string[][]; note: ReactNode } => {
     if (book === null) {
       return {
-        title: "The whole Bible",
+        title: labels.whole,
         rows: [
-          ["Chapters", "1,189"],
-          ["Cross references", data ? data.totals.kept.toLocaleString("en-US") : "…"],
-          ["Chapter links drawn", data ? data.links.length.toLocaleString("en-US") : "…"],
+          [labels.chapters, formatNumber(1189, locale)],
+          [labels.crossReferences, data ? formatNumber(data.totals.kept, locale) : "…"],
+          [labels.linksDrawn, data ? formatNumber(data.links.length, locale) : "…"],
         ],
         note: failed ? (
-          "The cross references couldn't load. Refresh to try again."
+          labels.failed
         ) : (
           <>
-            <span className="pointer-coarse:hidden">
-              Point at a book, or focus the figure and use the arrow keys, to trace its connections.
-            </span>
-            <span className="hidden pointer-coarse:inline">Touch a book, or slide along them, to trace its connections.</span>
+            <span className="pointer-coarse:hidden">{labels.hintPointer}</span>
+            <span className="hidden pointer-coarse:inline">{labels.hintTouch}</span>
           </>
         ),
       };
@@ -410,15 +420,19 @@ export function CrossReferenceArcs() {
     const s = stats.perBook[book];
     const b = BOOKS[book];
     return {
-      title: b.name,
+      title: labels.books?.[book] ?? b.name,
       rows: [
-        ["Chapters", String(b.chapters)],
-        ["Verses", s.verses.toLocaleString("en-US")],
-        ["Links drawn", s.links.toLocaleString("en-US")],
+        [labels.chapters, formatNumber(b.chapters, locale)],
+        [labels.verses, formatNumber(s.verses, locale)],
+        [labels.bookLinks, formatNumber(s.links, locale)],
       ],
       note: s.strongest
-        ? `Strongest link: ${chapterName(s.strongest.a)} and ${chapterName(s.strongest.b)}, ${s.strongest.w} cross references.`
-        : "No links strong enough to draw.",
+        ? fill(labels.strongest, {
+            a: chapterName(s.strongest.a, labels),
+            b: chapterName(s.strongest.b, labels),
+            n: formatNumber(s.strongest.w, locale),
+          })
+        : labels.none,
     };
   })();
 
@@ -434,7 +448,7 @@ export function CrossReferenceArcs() {
       const idx = BOOK_GROUPS.map((x, j) => (x === g.id ? j : -1)).filter((j) => j >= 0);
       const start = geometry.books[idx[0]][0];
       const end = geometry.books[idx[idx.length - 1]][1];
-      const w = labelWidth(g.name);
+      const w = labelWidth(labels.groups[g.id]);
       const alignEnd = i === CANON_GROUPS.length - 1 || start + w > geometry.width;
       const [from, to] = alignEnd ? [end - w, end] : [start, start + w];
       let row = rowEnds.findIndex((rowEnd) => from >= rowEnd + 8);
@@ -442,7 +456,7 @@ export function CrossReferenceArcs() {
       rowEnds[row] = to;
       return { ...g, row, alignEnd, left: (start / geometry.width) * 100, width: ((end - start) / geometry.width) * 100 };
     });
-  }, [geometry]);
+  }, [geometry, labels.groups]);
   const labelRows = Math.max(1, ...groupExtents.map((g) => g.row + 1));
 
   return (
@@ -466,7 +480,7 @@ export function CrossReferenceArcs() {
         ref={wrap}
         tabIndex={0}
         role="group"
-        aria-label="Cross references across the Bible. Use the left and right arrow keys to step through the books."
+        aria-label={labels.figure}
         // A mouse or pen points at books as it passes. A finger touches one, or
         // slides along the spine to scrub through them (touch-pan-y leaves
         // vertical swipes to scroll the page), and the book stays chosen.
@@ -529,7 +543,7 @@ export function CrossReferenceArcs() {
               className={`mt-1.5 text-[12px] whitespace-nowrap text-cover-muted max-sm:hidden ${g.alignEnd ? "absolute right-0" : ""}`}
               style={g.row ? { marginTop: 6 + g.row * LABEL_ROW } : undefined}
             >
-              {g.name}
+              {labels.groups[g.id]}
             </p>
           </div>
         ))}
@@ -539,15 +553,26 @@ export function CrossReferenceArcs() {
         {CANON_GROUPS.map((g) => (
           <li key={g.id} className="flex items-center gap-1.5 whitespace-nowrap">
             <span className="size-2 rounded-full" style={{ backgroundColor: g.color }} />
-            {g.name}
+            {labels.groups[g.id]}
           </li>
         ))}
       </ul>
 
       <figcaption className="sr-only">
-        An arc diagram of {data ? data.links.length.toLocaleString("en-US") : "the strongest"} links between the Bible&rsquo;s 1,189
-        chapters, drawn from {data ? data.totals.kept.toLocaleString("en-US") : "about 340,000"} cross references.
-        {top.length ? ` The strongest links: ${top.map(([a, b, w]) => `${chapterName(a)} and ${chapterName(b)} (${w})`).join("; ")}.` : ""}
+        {fill(labels.caption, {
+          links: data ? formatNumber(data.links.length, locale) : labels.captionLinks,
+          chapters: formatNumber(1189, locale),
+          references: data ? formatNumber(data.totals.kept, locale) : labels.captionReferences,
+        })}
+        {top.length
+          ? ` ${fill(labels.captionStrongest, {
+              list: top
+                .map(([a, b, w]) =>
+                  fill(labels.captionPair, { a: chapterName(a, labels), b: chapterName(b, labels), n: formatNumber(w, locale) }),
+                )
+                .join("; "),
+            })}`
+          : ""}
       </figcaption>
     </figure>
   );

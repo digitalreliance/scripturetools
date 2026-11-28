@@ -4,13 +4,18 @@
 
 A web app for desk and iPad: one index page of interactive visual Bible studies
 (maps, diagrams, timelines, symbols, typography), each study a self-contained
-micro-app, all built on the public-domain King James text.
+micro-app, all built on the public-domain King James text. Written in English
+first, then translated page by page (Spanish today, on the Reina-Valera 1909).
 
 ## Commands
 
 - `npm run dev` / `npm run build` / `npm start`
 - `npm run typecheck` · `npm run lint` · `npm test`
-- `npm run data:kjv` rebuilds `public/data/kjv` from eBible.org (download cached in `.cache/`)
+- `npm run data:kjv` rebuilds `public/data/kjv` from eBible.org (download cached in `.cache/`);
+  `npm run data:rv1909` does the same for the Spanish Bible, `public/data/rv1909`
+- `npm run i18n` shows where every translation stands, with a ready prompt for each page or study
+  not yet translated (`npm run i18n -- prompt <slug>` for one); `npm run i18n:lock -- es` records
+  that the Spanish matches the current English
 - `npm run data:xrefs` rebuilds `public/data/xrefs` from OpenBible.info
 - `npm run docs:studies` regenerates the README's study gallery and `docs/STUDIES.md` from the
   registry; `npm run docs:shots` (site running) retakes the README cover and each live study's picture
@@ -37,7 +42,11 @@ Read `node_modules/next/dist/docs/` when unsure; this version differs from older
 ## Layout
 
 - `src/app` — routes only, kept thin. Hub at `/`, About at `/about`, reader at
-  `/read/[book]/[chapter]`, studies at `/studies/<slug>`.
+  `/read/[book]/[chapter]`, studies at `/studies/<slug>`, Translations at `/translations`.
+  `src/app/es` holds the Spanish routes (`/es`, `/es/translations`): one thin file per translated page.
+- `src/i18n` — languages: `config.ts` (LOCALES, each one's Bible), `pages.ts` (which page is in which
+  language), `messages/` (each translated surface's `en.ts` and `es.ts`), `locks/`, `status.ts`.
+  The guide is `docs/TRANSLATING.md`.
 - `src/app/sources` — every study's sources and licences (`src/studies/sources.ts` reads the registry).
 - `src/components/about` — the About page. Its sections are listed in `sections.ts`; add one
   by writing a component in `sections/` from the kit (`kit.tsx`, `motion.tsx`) and adding a line.
@@ -68,7 +77,7 @@ Read `node_modules/next/dist/docs/` when unsure; this version differs from older
   `src/lib/__tests__/wording.test.ts` enforces this. When the maker is known, credit them by name
   with a link.
 - The project's principles come first (README, "The text stays as it is"): never change
-  the KJV text, never write commentary or argue for an interpretation, and credit and
+  the Bible text (the KJV, or the RV1909 in Spanish), never write commentary or argue for an interpretation, and credit and
   label everything that comes from outside the text.
 - Every page and study works on a computer and an iPad, by mouse, keyboard and touch.
   Phones can browse the index (and any page in `PHONE_PAGES`); studies show them the device gate. Follow "Desk and iPad" in `docs/DESIGN.md`: size for a finger
@@ -82,5 +91,17 @@ Read `node_modules/next/dist/docs/` when unsure; this version differs from older
   never remember its dismissal ("A study's welcome card" in `docs/DESIGN.md`).
 - Contribute links (GitHub issue forms in `.github/ISSUE_TEMPLATE`) are built in
   `src/lib/contribute.ts`; keep their field ids in step with the forms.
+- **Languages** (`docs/TRANSLATING.md`). English is the source; other languages are separate work:
+  - Build a new study or page in English only; don't translate it. End your final message with the
+    hand-off prompt for each language (`npm run i18n -- prompt <slug>` prints it), so the user can
+    start a new session for the translation.
+  - Once a page or study is translated, its words live in messages (`en.ts`, `es.ts`). Change the
+    English there, and update every translation of the lines you changed in the same piece of work;
+    then `npm run i18n:lock -- es`. `npm test` lists any line whose English changed since it was
+    translated. A new string needs every language's line (TypeScript enforces it).
+  - A translation quotes only its language's installed Bible (`localeBible(locale)`: the RV1909 in
+    Spanish), never a translation of the KJV. Build localized links with `localizedHref`; a link to
+    a page not yet translated goes to the English page with `hrefLang="en"`.
+  - Every page and study shows the language menu (`SiteNav`, `StudyShell`); nothing to add.
 - The repository's owner is set once, in `SITE.repo` (`src/lib/site.ts`). Docs link to issues
   relatively (`../../issues/...`); `repository.test.ts` lists any file still naming an old owner.

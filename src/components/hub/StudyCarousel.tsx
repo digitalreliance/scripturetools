@@ -58,7 +58,30 @@ type Demo = "idle" | "armed" | "playing" | "done";
  * nothing to rotate: its demo plays once when it comes into view, and hovering
  * the plate replays it.
  */
-export function StudyCarousel({ slides, label }: { slides: CarouselSlide[]; label: string }) {
+/** The carousel's own words, in the page's language. `position` reads "{n} of {count}". */
+export interface CarouselLabels {
+  pause: string;
+  play: string;
+  tabs: string;
+  position: string;
+}
+
+const CAROUSEL_LABELS: CarouselLabels = {
+  pause: "Pause rotation",
+  play: "Start rotation",
+  tabs: "Studies",
+  position: "{n} of {count}",
+};
+
+export function StudyCarousel({
+  slides,
+  label,
+  labels = CAROUSEL_LABELS,
+}: {
+  slides: CarouselSlide[];
+  label: string;
+  labels?: CarouselLabels;
+}) {
   const count = slides.length;
   const multiple = count > 1;
   const baseId = useId();
@@ -217,7 +240,7 @@ export function StudyCarousel({ slides, label }: { slides: CarouselSlide[]; labe
                 id={`${baseId}-slide-${i}`}
                 role={multiple ? "tabpanel" : undefined}
                 aria-roledescription={multiple ? "slide" : undefined}
-                aria-label={multiple ? `${i + 1} of ${count}` : undefined}
+                aria-label={multiple ? labels.position.replace("{n}", String(i + 1)).replace("{count}", String(count)) : undefined}
                 inert={!current}
                 className={clsx(
                   "col-start-1 row-start-1 self-center transition-[opacity,translate,visibility] ease-out-quint",
@@ -236,14 +259,14 @@ export function StudyCarousel({ slides, label }: { slides: CarouselSlide[]; labe
           <button
             type="button"
             onClick={toggleRotation}
-            aria-label={rotating ? "Pause rotation" : "Start rotation"}
+            aria-label={rotating ? labels.pause : labels.play}
             className="inline-flex size-8 shrink-0 items-center justify-center rounded-control border border-paper-line bg-paper-raised text-ink-muted transition-colors hover:border-ink-faint hover:text-ink"
           >
             {rotating ? <Pause aria-hidden className="size-3.5" /> : <Play aria-hidden className="size-3.5" />}
           </button>
           <div
             role="tablist"
-            aria-label="Studies"
+            aria-label={labels.tabs}
             className="grid flex-1 gap-6"
             style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 15rem))` }}
           >

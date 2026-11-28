@@ -36,3 +36,20 @@ describe("SOURCES_HREF", () => {
     expect(SOURCES_HREF).toBe("/sources");
   });
 });
+
+describe("localizedHref and splitLocale", () => {
+  it("leave English unprefixed and give other languages their code", async () => {
+    const { localizedHref, splitLocale, TRANSLATIONS_HREF } = await import("@/lib/routes");
+    expect(TRANSLATIONS_HREF).toBe("/translations");
+    expect(localizedHref("/", "en")).toBe("/");
+    expect(localizedHref("/", "es")).toBe("/es");
+    expect(localizedHref("/translations", "es")).toBe("/es/translations");
+    expect(localizedHref("/#contents", "es")).toBe("/es#contents");
+    expect(localizedHref("/studies/revelation-chiasm#view=arcs", "es")).toBe("/es/studies/revelation-chiasm#view=arcs");
+    expect(splitLocale("/es")).toEqual({ locale: "es", path: "/" });
+    expect(splitLocale("/es/translations")).toEqual({ locale: "es", path: "/translations" });
+    expect(splitLocale("/about")).toEqual({ locale: "en", path: "/about" });
+    expect(splitLocale("/estudios")).toEqual({ locale: "en", path: "/estudios" });
+    expect(splitLocale("/en/about")).toEqual({ locale: "en", path: "/en/about" });
+  });
+});

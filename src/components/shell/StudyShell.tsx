@@ -15,13 +15,15 @@ import {
 } from "react";
 import { ChevronLeft, Info, PanelBottom, PanelLeft, PanelRight } from "lucide-react";
 import { BrandMark } from "@/components/brand/BrandMark";
+import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
-import { HOME_HREF } from "@/lib/routes";
+import { HOME_HREF, localizedHref, studyHref } from "@/lib/routes";
 import { SITE } from "@/lib/site";
 import { paletteVars, type StudyPalette } from "@/studies/palettes";
 import type { StudyAboutContent } from "./about";
 import { AboutSheet } from "./AboutSheet";
 import { ContributeMenu } from "./ContributeMenu";
+import { LanguageMenu } from "./LanguageMenu";
 import { OfflineStatus } from "./OfflineStatus";
 import { ToolButton } from "./parts";
 import { ShareButton } from "./ShareButton";
@@ -30,6 +32,12 @@ import styles from "./StudyShell.module.css";
 export interface StudyShellProps {
   /** The study's registry slug: names its code and its issues on GitHub. */
   slug: string;
+  /**
+   * The language the study is shown in: English unless its translation says
+   * otherwise. The language menu offers the study in every language it is
+   * translated into (src/i18n/pages.ts), and Index leads to the index in this one.
+   */
+  locale?: Locale;
   title: string;
   palette: StudyPalette;
   /** Short qualifier after the title, e.g. "51 paired passages". */
@@ -132,12 +140,13 @@ const panelToggle =
  * to a comfortable size (Tailwind's pointer-coarse).
  *
  * `[` and `]` show and hide the outline and the inspector, and Escape puts a
- * sliding outline away. Every study gets Share and Contribute in the top bar
- * (and About when it passes `about`), and an "Offline" note at the start of
- * the status bar while there is no connection.
+ * sliding outline away. Every study gets the language menu, Share and
+ * Contribute in the top bar (and About when it passes `about`), and an
+ * "Offline" note at the start of the status bar while there is no connection.
  */
 export function StudyShell({
   slug,
+  locale = "en",
   title,
   palette,
   subtitle,
@@ -338,7 +347,7 @@ export function StudyShell({
       <header className="@container/bar grid grid-cols-[minmax(0,1fr)_auto_minmax(max-content,1fr)] items-center gap-3 border-b border-s-line bg-s-chrome px-2 max-lg:gap-2">
         <div className="flex min-w-0 items-center gap-1">
           <Link
-            href={HOME_HREF}
+            href={localizedHref(HOME_HREF, locale)}
             className="inline-flex h-8 shrink-0 items-center gap-1 rounded-control pr-2.5 pl-1.5 text-ui font-medium text-s-muted transition-colors hover:bg-s-raised hover:text-s-ink active:bg-s-raised pointer-coarse:h-10 @max-[63rem]/bar:px-1.5"
           >
             <ChevronLeft aria-hidden className="size-4" />
@@ -374,6 +383,7 @@ export function StudyShell({
           {actions}
           {search}
           {primaryAction}
+          <LanguageMenu tone="study" path={studyHref(slug)} locale={locale} />
           {about ? (
             <AboutSheet
               slug={slug}
