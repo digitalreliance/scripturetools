@@ -4,7 +4,7 @@ import { Wordmark } from "@/components/brand/BrandMark";
 import { stripMarkup } from "@/lib/bible/markup";
 import { formatReference, toReference } from "@/lib/bible/reference";
 import { readPassage } from "@/lib/bible/server";
-import { ABOUT_HREF, HOME_HREF, readerHref } from "@/lib/routes";
+import { ABOUT_HREF, HOME_HREF, readerHref, SOURCES_HREF } from "@/lib/routes";
 import { GitHubMark, XMark } from "@/components/brand/SocialMarks";
 import { CONTRIBUTING_URL, newIssueUrl, REPO_URL, xProfileUrl } from "@/lib/contribute";
 import { SITE } from "@/lib/site";
@@ -24,11 +24,11 @@ const iconLink =
  * On the index its section links scroll; on any other page (`page`, with the
  * id of that page's top as `top`) they lead back to the index.
  */
-export function SiteFooter({ page = "index", top = "cover" }: { page?: "index" | "about"; top?: string }) {
+export function SiteFooter({ page = "index", top = "cover" }: { page?: "index" | "about" | "sources"; top?: string }) {
   const ref = toReference(SITE.dedication.verse);
   const [verse] = readPassage(ref);
   const onIndex = page === "index";
-  const pageUrl = `${SITE.url}${onIndex ? "/" : ABOUT_HREF}`;
+  const pageUrl = `${SITE.url}${onIndex ? "/" : page === "sources" ? SOURCES_HREF : ABOUT_HREF}`;
   return (
     <footer className="bg-paper text-ink">
       {/* On the index the thumb index keeps the right edge; elsewhere the margins match. */}
@@ -52,20 +52,26 @@ export function SiteFooter({ page = "index", top = "cover" }: { page?: "index" |
                   </IndexLink>
                 </li>
                 <li>
-                  {onIndex ? (
-                    <Link className={link} href={ABOUT_HREF}>
-                      About
-                    </Link>
-                  ) : (
+                  {page === "about" ? (
                     <a className={`${link} text-ink`} href={`#${top}`} aria-current="page">
                       About
                     </a>
+                  ) : (
+                    <Link className={link} href={ABOUT_HREF}>
+                      About
+                    </Link>
                   )}
                 </li>
                 <li>
-                  <IndexLink onIndex={onIndex} id="sources">
-                    Sources
-                  </IndexLink>
+                  {page === "sources" ? (
+                    <a className={`${link} text-ink`} href={`#${top}`} aria-current="page">
+                      Sources
+                    </a>
+                  ) : (
+                    <IndexLink onIndex={onIndex} id="sources">
+                      Sources
+                    </IndexLink>
+                  )}
                 </li>
                 <li>
                   <a className={link} href={CONTRIBUTING_URL}>

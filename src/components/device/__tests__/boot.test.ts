@@ -110,6 +110,7 @@ describe("phone pages", () => {
     expect(isPhonePage("/")).toBe(true);
     expect(isPhonePage("/about")).toBe(true);
     expect(isPhonePage("/about/")).toBe(true);
+    expect(isPhonePage("/sources")).toBe(true);
     expect(isPhonePage("/studies/revelation-chiasm")).toBe(false);
     expect(isPhonePage("/studies/revelation-chiasm/")).toBe(false);
   });

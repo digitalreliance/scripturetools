@@ -4,6 +4,7 @@
  */
 import type { BookId } from "@/lib/bible/canon";
 import { studyHref } from "@/lib/routes";
+import { CHART_SOURCE } from "./revelation-chiasm/data/chiasm";
 import { PALETTES, type StudyPalette } from "./palettes";
 
 export type CategoryId =
@@ -92,6 +93,11 @@ export interface Study {
   /** Labelled values shown on the index plate, e.g. ["Pairs", "51"]. */
   facts?: readonly (readonly [label: string, value: string])[];
   sources?: readonly StudySource[];
+  /**
+   * Credits for material the study shows that isn't a dataset above: a chart
+   * someone supplied, for instance. Listed on the Sources page, beside `sources`.
+   */
+  credits?: readonly StudySource[];
 }
 
 export const CATEGORIES: readonly Category[] = [
@@ -219,6 +225,11 @@ export const STUDIES: readonly Study[] = [
       ["Views", "Chart, arcs, symmetry and text"],
     ],
     sources: [KJV_SOURCE],
+    credits: [
+      {
+        label: `${CHART_SOURCE.title}. ${CHART_SOURCE.note}`,
+      },
+    ],
   },
   {
     slug: "chiasms",

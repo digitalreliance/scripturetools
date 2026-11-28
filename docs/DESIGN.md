@@ -151,6 +151,13 @@ choreography, so the reader sets every pace.
 - Under reduced motion, or without scripts, nothing pins or moves: the
   opening shows its four counts above the finished figure, and everything
   else is simply in place.
+- **Sources** is the About page's short table (the code and the Bible text)
+  and a pointer to `/sources`. Every study's sources and licences live on
+  that page, grouped by category, built from each study's `sources` and
+  `credits` in the registry. A study credits what it uses there; the About
+  page never lists them, so it stays the same length as studies are added.
+  A credit with no licence says so ("Licence not yet stated") rather than
+  guessing.
 - Sections live in `src/components/about/sections.ts`. To add one, write a
   component in `sections/` from the kit (`kit.tsx`, `motion.tsx`) and add a
   line to the list; the page, running head and menu number and name it.

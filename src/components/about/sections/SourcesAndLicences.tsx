@@ -1,18 +1,22 @@
-import type { ReactNode } from "react";
+import Link from "next/link";
 import { KJV_TRANSLATION } from "@/lib/bible/generated/kjv-meta";
 import { cn } from "@/lib/cn";
 import { fileUrl, REPO_URL } from "@/lib/contribute";
-import { XREFS_CREDIT } from "@/lib/xrefs/credit";
-import { CHART_SOURCE } from "@/studies/revelation-chiasm/data/chiasm";
+import { SOURCES_HREF } from "@/lib/routes";
+import { creditedStudies } from "@/studies/sources";
 import { CONTAINER, SectionHeading } from "../kit";
 import { Reveal } from "../motion";
 import type { SectionProps } from "../sections";
 
 const link = "underline decoration-paper-line underline-offset-3 transition-colors hover:text-ink hover:decoration-ink-faint";
 
-/** The README's "Sources and licences", as a table. */
+/**
+ * The README's "Sources and licences", as a short table: the code and the
+ * Bible text. Every study's own sources are on the Sources page, which this
+ * section points to rather than listing.
+ */
 export function SourcesAndLicences({ id, number, title }: SectionProps) {
-  const rows: { what: string; source: ReactNode; licence: ReactNode }[] = [
+  const rows = [
     {
       what: "The code",
       source: (
@@ -38,32 +42,8 @@ export function SourcesAndLicences({ id, number, title }: SectionProps) {
       ),
       licence: KJV_TRANSLATION.license,
     },
-    {
-      what: "Cross references",
-      source: (
-        <>
-          <a className={link} href={XREFS_CREDIT.url}>
-            OpenBible.info
-          </a>
-          , adapted to KJV verse numbering
-        </>
-      ),
-      licence: (
-        <a className={link} href={XREFS_CREDIT.licenseUrl}>
-          {XREFS_CREDIT.license}
-        </a>
-      ),
-    },
-    {
-      what: "Revelation’s mirror",
-      source: <>A chiasm chart of Revelation; distances recounted from the KJV. {CHART_SOURCE.note}</>,
-      licence: (
-        <a className={link} href={fileUrl("docs/data/revelation-chiasm.md")}>
-          See its notes
-        </a>
-      ),
-    },
   ];
+  const studies = creditedStudies().length;
 
   return (
     <div className={cn(CONTAINER, "pt-8 pb-32 max-sm:pb-20")}>
@@ -71,15 +51,22 @@ export function SourcesAndLicences({ id, number, title }: SectionProps) {
         id={id}
         number={number}
         title={title}
-        lede="The MIT licence covers the code. The datasets keep their own licences; if you reuse them, credit them as their licences ask."
+        lede="The MIT licence covers the code. The Bible text is public domain. Everything a study uses beyond that is credited with its licence, on one page."
       />
+
       <Reveal className="mt-16 max-sm:mt-12">
         <table className="w-full border-collapse text-left text-[15px] leading-relaxed">
           <thead className="text-[13px] text-ink-muted max-md:sr-only">
             <tr>
-              <th scope="col" className="w-[24%] pb-3 font-normal">What</th>
-              <th scope="col" className="pb-3 font-normal">Source</th>
-              <th scope="col" className="w-[20%] pb-3 font-normal">Licence</th>
+              <th scope="col" className="w-[30%] pb-3 font-normal">
+                What
+              </th>
+              <th scope="col" className="pb-3 font-normal">
+                Source
+              </th>
+              <th scope="col" className="w-[22%] pb-3 font-normal">
+                Licence
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -94,6 +81,24 @@ export function SourcesAndLicences({ id, number, title }: SectionProps) {
             ))}
           </tbody>
         </table>
+      </Reveal>
+
+      <Reveal delay={120} className="mt-10 grid grid-cols-1 gap-6 rounded-plate border border-paper-line bg-paper-raised px-8 py-7 max-sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-x-10">
+        <div className="lg:col-span-8">
+          <p className="text-[18px] leading-snug font-semibold tracking-[-0.01em]">Every study names its own sources</p>
+          <p className="mt-2 max-w-[58ch] text-[15px] leading-relaxed text-ink-muted">
+            Cross references, maps, charts and every other dataset are credited with their licence where a study uses
+            them. {studies} {studies === 1 ? "study lists its sources" : "studies list their sources"} on the Sources page.
+          </p>
+        </div>
+        <div className="lg:col-span-4 lg:justify-self-end">
+          <Link
+            href={SOURCES_HREF}
+            className="inline-flex h-11 items-center rounded-control bg-ink px-5 text-[15px] font-semibold text-paper transition-colors hover:bg-black active:bg-black"
+          >
+            See every study&rsquo;s sources
+          </Link>
+        </div>
       </Reveal>
     </div>
   );
