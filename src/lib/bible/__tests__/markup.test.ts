@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { stripMarkup, tokenizeVerse, validateMarkup } from "@/lib/bible/markup";
+import { splitMarkedWords, stripMarkup, tokenizeVerse, validateMarkup } from "@/lib/bible/markup";
 
 const plain = { italic: false, wj: false, divineName: false };
 
@@ -57,5 +57,43 @@ describe("validateMarkup", () => {
     ["<i>a</j>", "unbalanced"],
   ])("rejects %j", (t, problem) => {
     expect(validateMarkup(t)).toMatch(problem);
+  });
+});
+
+describe("splitMarkedWords", () => {
+  it("splits at whitespace and keeps each word's markup", () => {
+    expect(splitMarkedWords("The <n>LORD</n> <i>is</i> my shepherd; I shall not want.")).toEqual([
+      "The",
+      "<n>LORD</n>",
+      "<i>is</i>",
+      "my",
+      "shepherd;",
+      "I",
+      "shall",
+      "not",
+      "want.",
+    ]);
+  });
+
+  it("keeps <i> and <n> inside <j>, and the parts of a word that spans styles", () => {
+    expect(splitMarkedWords("them, <j>Come unto me, all <i>ye</i> that</j>, and <i>it</i>'s")).toEqual([
+      "them,",
+      "<j>Come</j>",
+      "<j>unto</j>",
+      "<j>me,</j>",
+      "<j>all</j>",
+      "<j><i>ye</i></j>",
+      "<j>that</j>,",
+      "and",
+      "<i>it</i>'s",
+    ]);
+  });
+
+  it("gives valid markup whose plain text is the verse's, whitespace collapsed", () => {
+    const verse = "  Not unto us, O <n>LORD</n>,\nnot unto us, but  unto thy name give glory, for thy mercy, <i>and</i> for thy truth’s sake. ";
+    const words = splitMarkedWords(verse);
+    for (const word of words) expect(validateMarkup(word)).toBeNull();
+    expect(words.map(stripMarkup).join(" ")).toBe(stripMarkup(verse).trim().replace(/\s+/g, " "));
+    expect(splitMarkedWords("")).toEqual([]);
   });
 });

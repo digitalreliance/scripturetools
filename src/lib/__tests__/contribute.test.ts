@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   CONTRIBUTING_URL,
+  fileUrl,
   ISSUE_FORMS,
   newIssueUrl,
   REPO_URL,
@@ -48,6 +49,11 @@ describe("contribute links", () => {
 
   it("links a study's own folder on the default branch", () => {
     expect(sourceUrl(studySourcePath("revelation-chiasm"))).toBe(`${REPO_URL}/tree/main/src/studies/revelation-chiasm`);
+  });
+
+  it("links a file on the default branch as GitHub shows it", () => {
+    expect(fileUrl("docs/ARCHITECTURE.md")).toBe(`${REPO_URL}/blob/main/docs/ARCHITECTURE.md`);
+    expect(fileUrl("/LICENSE")).toBe(`${REPO_URL}/blob/main/LICENSE`);
   });
 
   it("accepts an X handle with or without the @", () => {

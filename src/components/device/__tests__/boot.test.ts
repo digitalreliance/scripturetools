@@ -86,8 +86,9 @@ describe("the boot script", () => {
     expect(boot({ ua: UA.mac, screen: [393, 852], maxTouchPoints: 5 }).device).toBe("phone");
   });
 
-  it("marks the index as a page phones can browse, and studies as not", () => {
+  it("marks the index and the About page as pages phones can browse, and studies as not", () => {
     expect(boot({ ua: UA.iPhone, screen: [393, 852], path: "/" }).phonePage).toBe(true);
+    expect(boot({ ua: UA.iPhone, screen: [393, 852], path: "/about" }).phonePage).toBe(true);
     expect(boot({ ua: UA.mac, screen: [1440, 900], path: "/" }).phonePage).toBe(true);
     expect(boot({ ua: UA.iPhone, screen: [393, 852], path: "/studies/revelation-chiasm" }).phonePage).toBe(false);
   });
@@ -107,6 +108,8 @@ describe("the boot script", () => {
 describe("phone pages", () => {
   it("match with or without a trailing slash", () => {
     expect(isPhonePage("/")).toBe(true);
+    expect(isPhonePage("/about")).toBe(true);
+    expect(isPhonePage("/about/")).toBe(true);
     expect(isPhonePage("/studies/revelation-chiasm")).toBe(false);
     expect(isPhonePage("/studies/revelation-chiasm/")).toBe(false);
   });

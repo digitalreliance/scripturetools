@@ -96,9 +96,12 @@ single accented word inside a headline, no `→` glued to button text, no
 - Hub: the **cover** (dark hero with the cross-reference arcs) opens onto the
   **pages** (paper). The contents of the pages are navigated by a **thumb index**
   fixed to the right edge: one tab per category, the current one pulled out.
-- The cover's **navigation** is one row of 36 px controls on the control
-  radius, every item on one centre line: the wordmark (home), then Studies,
-  Sources and **Contribute**, a hairline, and Search. Contribute is the same
+- The cover's **navigation** (`SiteNav`, shared by the index and the About
+  page) is one row of 36 px controls on the control radius, every item on one
+  centre line: the wordmark (home), then Studies, **About**, Sources and
+  **Contribute**, a hairline, and Search. The page the reader is on is marked
+  in ink with a hairline under it. Off the index, Studies and Sources lead
+  back to their sections there. Contribute is the same
   menu every study has, with GitHub's mark; on the hub it is about the whole
   project and opens by saying plainly that the project is free and open
   source. It is never filled or coloured: the cover's one filled button is
@@ -108,11 +111,11 @@ single accented word inside a headline, no `→` glued to button text, no
   status, not from identical cards.
 - The pages end with **Sources** (every credit) and then the hub's only
   footer, one quiet row: the wordmark (back to the cover), All studies,
-  Sources and licences, Contribute, Report a mistake, then X and GitHub, the
+  About, Sources, Contribute, Report a mistake, then X and GitHub, the
   copyright and *Soli Deo Gloria* (linked to Psalm 115:1). In a window too
   narrow for one row, X, GitHub and the copyright wrap to a second row,
-  right-aligned; links never break mid-phrase. Studies have no footer; their
-  way in is the Contribute menu.
+  right-aligned; links never break mid-phrase. The About page ends with the
+  same footer. Studies have no footer; their way in is the Contribute menu.
 - Under the cover, a **carousel** presents the newest live studies (up to
   `SITE.recentStudyCount`, five; most recently released or updated first) one
   plate at a time. Each plate plays its demo as it arrives. A row of tabs
@@ -121,6 +124,36 @@ single accented word inside a headline, no `→` glued to button text, no
   and nothing rotates.
 - 8 px grid. Radii follow hierarchy: plates 16, panels 10, controls 8, tags 5.
   Shadows only on things that truly float (menus, the command palette, popovers).
+
+## The About page
+
+`/about` tells the README's story (what the project is, its principles, how
+it is built, how to help, its sources, its dedication) as one long scroll,
+in the hub's leather and paper. It is the one page where scrolling is the
+choreography, so the reader sets every pace.
+
+- **The opening** is pinned in a cover-like frame while every verse of the
+  KJV, one mark each, takes shape: set once on arrival (Genesis to
+  Revelation, a white-hot front cooling to each book's pigment), then, as the
+  reader scrolls, the 31,102 verses, the 66 books set like words in justified
+  lines of type, the 1,189 chapters hanging from one line, and the cover's
+  cross-reference arcs rising over them. Captions cross-fade with their counts
+  running up; a rail of buttons beneath jumps to each stage, and the colour key
+  names the canon groups. Every number is computed from the data.
+- **Sections** follow, each numbered and opened like a chapter: a hairline
+  with its number, a title whose words rise from behind their line, a lede.
+  Prose and Scripture worth reading slowly come up to full ink word by word as
+  they are reached. The three commitments are plates that stack as the reader
+  scrolls (sticky only on a window at least 1024 × 720).
+- A **running head** takes over once the navigation scrolls away: the
+  section's name, that section's leather or paper, a hairline filling with the
+  reader's progress, and a Sections menu.
+- Under reduced motion, or without scripts, nothing pins or moves: the
+  opening shows its four counts above the finished figure, and everything
+  else is simply in place.
+- Sections live in `src/components/about/sections.ts`. To add one, write a
+  component in `sections/` from the kit (`kit.tsx`, `motion.tsx`) and add a
+  line to the list; the page, running head and menu number and name it.
 
 ## Desk and iPad
 
@@ -142,8 +175,8 @@ splitting the screen never changes the answer:
 | Phone | touch-first, shorter side under 600 px, even held sideways | the index, laid out for a phone; on a study, the device gate (`html[data-device="phone"]`) |
 
 Pages a phone can browse are listed in `PHONE_PAGES`
-(`src/components/device/phone-pages.ts`); today that is the index. While one is
-on screen, `<html>` carries `data-phone-page` (set by the boot script on first
+(`src/components/device/phone-pages.ts`); today that is the index and the
+About page. While one is on screen, `<html>` carries `data-phone-page` (set by the boot script on first
 load and by `DeviceRoute` as the reader moves between pages), and the gate
 stays away. A new page that works at phone width joins the list; a study
 never does.
@@ -166,9 +199,10 @@ widening it brings everything back as it was. The index fits any width.
   halves.
 - **Under 720 px**: the thumb index steps aside, and top-bar buttons with a
   `shortLabel` show only their icons.
-- **Under 640 px** (a phone, on the index only): one column with 20 px
-  gutters. The cover's navigation keeps Studies and shows Contribute and
-  Search as icons; its two buttons stack full width; under the cross-reference
+- **Under 640 px** (a phone, on the index and About only): one column with
+  20 px gutters. The cover's navigation keeps Studies and About and shows
+  Contribute and Search as icons (under 390 px the wordmark drops its mark to
+  make room); its two buttons stack full width; under the cross-reference
   figure a colour key names the canon groups, since the bands are too narrow
   to label; study rows use smaller thumbnails; the footer stacks.
 
@@ -250,7 +284,11 @@ something brings up the inspector.
 ## Motion
 
 Use `motion` for UI transitions; canvas animation runs on
-`requestAnimationFrame`. Durations: 120 ms for hover/press, 200–280 ms for
+`requestAnimationFrame`. On the About page, motion is tied to the scroll
+(`src/components/about/scroll.ts` gives each tracked element its progress as
+`--p`, and styles read `var(--p, 1)` so their final frame is the default):
+it moves only as the reader scrolls, holds when they stop, and runs back
+when they scroll back. Durations: 120 ms for hover/press, 200–280 ms for
 panels and popovers, up to 2.4 s for an orchestrated moment.
 Ease-out for entrances, ease-in-out for moves. Under reduced motion, render the
 final frame.

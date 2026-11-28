@@ -1,0 +1,155 @@
+/*
+ * The About page's choreography. Scroll-linked styles read `--p` (0…1, set by
+ * scroll.ts) as `var(--p, 1)`: where it is unset (no script yet, reduced
+ * motion) they show their final frame. Entrances (`.reveal`) hide only
+ * where scripts run and motion is welcome.
+ */
+
+/* Words that come up to full ink as the reader reaches them. */
+.word {
+  opacity: clamp(0.18, calc((var(--p, 1) * (var(--n) + 7) - var(--i)) / 7), 1);
+}
+
+/* Entrances: rise into place once, the first time they are seen. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal {
+    transition:
+      opacity 700ms var(--ease-out-quint) var(--d, 0ms),
+      translate 900ms var(--ease-out-quint) var(--d, 0ms);
+  }
+
+  .reveal:not([data-shown]) {
+    opacity: 0;
+    translate: 0 28px;
+  }
+
+  /* A title's words rise from behind their line, one after another. */
+  .titleWord {
+    transition: translate 900ms var(--ease-out-quint) calc(var(--d, 0ms) + var(--w) * 70ms);
+  }
+
+  .reveal:not([data-shown]) .titleWord {
+    translate: 0 108%;
+  }
+
+  .reveal:has(.titleWord):not([data-shown]) {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+.titleLine {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  vertical-align: top;
+  /* Room for descenders inside the clip. */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.titleWord {
+  display: inline-block;
+}
+
+/* ─── The opening: the whole Bible, pinned while it takes shape ─── */
+
+.pin {
+  height: 540svh;
+}
+
+.frame {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+
+.caption {
+  grid-area: 1 / 1;
+  align-self: start;
+  will-change: opacity, translate;
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  /* No pinning and no morphing: the opening, its numbers side by side, and the finished figure. */
+  .pin {
+    height: auto;
+  }
+
+  .frame {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .captions {
+    display: grid;
+    gap: 48px;
+  }
+
+  .caption {
+    grid-area: auto;
+    opacity: 1 !important;
+    translate: none !important;
+  }
+
+  .figure {
+    height: min(60svh, 520px);
+    flex: none;
+  }
+
+  .rail {
+    display: none;
+  }
+}
+
+/* ─── The three commitments: plates that stack as the reader scrolls ─── */
+
+@media (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .plate {
+    position: sticky;
+    top: calc(96px + var(--i) * 28px);
+    transform-origin: 50% 0;
+    scale: calc(1 - var(--q, 0) * 0.05);
+  }
+
+  /* Each plate gets a stretch of scrolling to itself before the next slides over it. */
+  .plate + .plate {
+    margin-top: 22vh;
+  }
+
+  .plate::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--color-ink);
+    opacity: calc(var(--q, 0) * 0.07);
+    pointer-events: none;
+  }
+}
+
+/* ─── How it's built: lines of type that slide as the reader passes ─── */
+
+.slide {
+  translate: calc((var(--p, 0.5) - 0.5) * var(--dir, 1) * -36%) 0;
+  will-change: translate;
+}
+
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-cover-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    translate: none;
+  }
+}
+
+/* ─── The dedication: the mark's two arcs draw as the reader arrives ─── */
+
+.drawArc {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--p, 1));
+}

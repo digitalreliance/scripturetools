@@ -35,6 +35,11 @@ export function newIssueUrl<F extends IssueForm>(form: F, fields: FormFields<F> 
   return `${REPO_URL}/issues/new?${params}`;
 }
 
+/** A file in the repository, on the default branch, as GitHub shows it. */
+export function fileUrl(path: string): string {
+  return `${REPO_URL}/blob/${branch}/${path.replace(/^\/+/, "")}`;
+}
+
 /** A folder or file in the repository, on the default branch. */
 export function sourceUrl(path: string): string {
   return `${REPO_URL}/tree/${branch}/${path.replace(/^\/+/, "")}`;

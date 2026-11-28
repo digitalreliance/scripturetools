@@ -1,8 +1,10 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
 import { Wordmark } from "@/components/brand/BrandMark";
 import { stripMarkup } from "@/lib/bible/markup";
 import { formatReference, toReference } from "@/lib/bible/reference";
 import { readPassage } from "@/lib/bible/server";
-import { readerHref } from "@/lib/routes";
+import { ABOUT_HREF, HOME_HREF, readerHref } from "@/lib/routes";
 import { GitHubMark, XMark } from "@/components/brand/SocialMarks";
 import { CONTRIBUTING_URL, newIssueUrl, REPO_URL, xProfileUrl } from "@/lib/contribute";
 import { SITE } from "@/lib/site";
@@ -18,29 +20,52 @@ const iconLink =
  * One row where it fits; in a narrower window the icons and copyright wrap
  * to a second row, right-aligned, so no link breaks mid-phrase. The Sources
  * section above it carries the credits.
+ *
+ * On the index its section links scroll; on any other page (`page`, with the
+ * id of that page's top as `top`) they lead back to the index.
  */
-export function SiteFooter() {
+export function SiteFooter({ page = "index", top = "cover" }: { page?: "index" | "about"; top?: string }) {
   const ref = toReference(SITE.dedication.verse);
   const [verse] = readPassage(ref);
+  const onIndex = page === "index";
+  const pageUrl = `${SITE.url}${onIndex ? "/" : ABOUT_HREF}`;
   return (
     <footer className="bg-paper text-ink">
-      <div className="mx-auto max-w-[1320px] pb-8 px-5 sm:px-8 min-[720px]:pr-[136px] md:pl-14 lg:pr-[188px]">
+      {/* On the index the thumb index keeps the right edge; elsewhere the margins match. */}
+      <div
+        className={
+          onIndex
+            ? "mx-auto max-w-[1320px] pb-8 px-5 sm:px-8 min-[720px]:pr-[136px] md:pl-14 lg:pr-[188px]"
+            : "mx-auto max-w-[1320px] pb-8 px-5 sm:px-8 md:px-14"
+        }
+      >
         <div className="flex min-h-16 flex-wrap items-center justify-between gap-x-8 border-t border-paper-line py-[13.5px] text-[13px] text-ink-muted max-sm:flex-col max-sm:items-start max-sm:gap-y-4 max-sm:py-6">
           <div className="flex items-center gap-7 max-sm:flex-col max-sm:items-start max-sm:gap-4">
-            <a href="#cover" aria-label={`${SITE.name}, back to the top`} className="rounded-control text-ink">
+            <a href={`#${top}`} aria-label={`${SITE.name}, back to the top`} className="rounded-control text-ink">
               <Wordmark className="text-[14px]" />
             </a>
             <nav aria-label="Footer">
               <ul className="flex items-center gap-[22px] whitespace-nowrap max-sm:flex-wrap max-sm:gap-x-5 max-sm:gap-y-2.5">
                 <li>
-                  <a className={link} href="#contents">
+                  <IndexLink onIndex={onIndex} id="contents">
                     All studies
-                  </a>
+                  </IndexLink>
                 </li>
                 <li>
-                  <a className={link} href="#sources">
-                    Sources and licences
-                  </a>
+                  {onIndex ? (
+                    <Link className={link} href={ABOUT_HREF}>
+                      About
+                    </Link>
+                  ) : (
+                    <a className={`${link} text-ink`} href={`#${top}`} aria-current="page">
+                      About
+                    </a>
+                  )}
+                </li>
+                <li>
+                  <IndexLink onIndex={onIndex} id="sources">
+                    Sources
+                  </IndexLink>
                 </li>
                 <li>
                   <a className={link} href={CONTRIBUTING_URL}>
@@ -48,7 +73,7 @@ export function SiteFooter() {
                   </a>
                 </li>
                 <li>
-                  <a className={link} href={newIssueUrl("mistake", { page: `${SITE.url}/` })}>
+                  <a className={link} href={newIssueUrl("mistake", { page: pageUrl })}>
                     Report a mistake
                   </a>
                 </li>
@@ -92,5 +117,18 @@ export function SiteFooter() {
         </div>
       </div>
     </footer>
+  );
+}
+
+/** A section of the index: an anchor there, a link back to it from anywhere else. */
+function IndexLink({ onIndex, id, children }: { onIndex: boolean; id: string; children: ReactNode }) {
+  return onIndex ? (
+    <a className={link} href={`#${id}`}>
+      {children}
+    </a>
+  ) : (
+    <Link className={link} href={`${HOME_HREF}#${id}`}>
+      {children}
+    </Link>
   );
 }

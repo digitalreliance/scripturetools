@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readerHref, studyHref } from "@/lib/routes";
+import { ABOUT_HREF, readerHref, studyHref } from "@/lib/routes";
 
 describe("readerHref", () => {
   it("links to a chapter by slug", () => {
@@ -22,5 +22,11 @@ describe("readerHref", () => {
 describe("studyHref", () => {
   it("builds study routes", () => {
     expect(studyHref("revelation-chiasm")).toBe("/studies/revelation-chiasm");
+  });
+});
+
+describe("ABOUT_HREF", () => {
+  it("is the About page", () => {
+    expect(ABOUT_HREF).toBe("/about");
   });
 });

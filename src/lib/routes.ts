@@ -27,4 +27,6 @@ export function studyHref(slug: string): string {
 }
 
 export const HOME_HREF = "/";
+/** The About page: what the project is, the principles it keeps, and how to help. */
+export const ABOUT_HREF = "/about";
 export const READER_HOME_HREF = "/read";

@@ -1,14 +1,8 @@
 import Link from "next/link";
-import { Wordmark } from "@/components/brand/BrandMark";
-import { SearchButton } from "@/components/command/SearchButton";
-import { SiteContributeMenu } from "@/components/shell/ContributeMenu";
 import { studyHref } from "@/lib/routes";
 import { SITE } from "@/lib/site";
 import { CrossReferenceArcs } from "./CrossReferenceArcs";
-
-/** Every control in the bar is 36 px tall on the 8 px control radius; links get the same hit area. */
-const navLink =
-  "inline-flex h-9 items-center rounded-control px-3 text-cover-muted transition-colors duration-120 hover:text-cover-ink active:text-cover-ink max-sm:px-2.5";
+import { SiteNav } from "./SiteNav";
 
 /**
  * The cover: dark calfskin with a blind-tooled border, the promise of the
@@ -21,24 +15,7 @@ export function Cover() {
       <div aria-hidden className="pointer-events-none absolute inset-3 rounded-[22px] border border-cover-line max-sm:inset-2 max-sm:rounded-[18px]" />
 
       <div className="relative mx-auto max-w-[1320px] px-5 sm:px-8 md:px-14">
-        <nav aria-label="Main" className="flex h-[76px] items-center justify-between gap-3 max-sm:h-16">
-          <Link href="/" className="inline-flex shrink-0 items-center rounded-control whitespace-nowrap text-cover-ink">
-            <Wordmark />
-          </Link>
-          <div className="flex items-center gap-1 text-[14px] max-sm:gap-0.5">
-            {/* On the narrowest phones, "Browse studies" under the headline does this job. */}
-            <a href="#contents" className={`${navLink} max-[359px]:hidden`}>
-              Studies
-            </a>
-            {/* In a narrow window, Sources waits in the footer. */}
-            <a href="#sources" className={`${navLink} max-md:hidden`}>
-              Sources
-            </a>
-            <SiteContributeMenu tone="cover" collapse />
-            <span aria-hidden className="mx-3 h-5 w-px bg-cover-line max-sm:hidden" />
-            <SearchButton tone="cover" collapse />
-          </div>
-        </nav>
+        <SiteNav page="index" />
 
         <div className="pt-[3.5vh] pb-8">
           <h1 className="max-w-[15ch] text-[clamp(40px,11vw,56px)] leading-[0.95] md:text-[clamp(56px,6vw,88px)] font-semibold tracking-[-0.035em] text-balance [font-stretch:118%]">

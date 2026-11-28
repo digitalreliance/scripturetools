@@ -12,7 +12,7 @@ import {
  *
  * Contract with src/app/globals.css:
  *   html[data-device="phone"]     the gate shows, the app hides, except on
- *   html[data-phone-page]         a page laid out for phones too (the index)
+ *   html[data-phone-page]         a page laid out for phones too (the index, About)
  *   html[data-device="tablet"]    the app, tuned for touch
  *   html[data-preview="desktop"]  a phone that chose the scaled desktop preview
  *                                 (applied everywhere but phone pages)

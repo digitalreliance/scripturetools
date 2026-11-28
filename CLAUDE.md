@@ -36,8 +36,10 @@ Read `node_modules/next/dist/docs/` when unsure; this version differs from older
 
 ## Layout
 
-- `src/app` — routes only, kept thin. Hub at `/`, reader at `/read/[book]/[chapter]`,
-  studies at `/studies/<slug>`.
+- `src/app` — routes only, kept thin. Hub at `/`, About at `/about`, reader at
+  `/read/[book]/[chapter]`, studies at `/studies/<slug>`.
+- `src/components/about` — the About page. Its sections are listed in `sections.ts`; add one
+  by writing a component in `sections/` from the kit (`kit.tsx`, `motion.tsx`) and adding a line.
 - `src/studies/<slug>/` — one feature folder per study (components, data, hooks).
   Every study is registered in `src/studies/registry.ts`.
 - `src/components/shell` — `StudyShell`, the shared pro-tool frame all studies use.

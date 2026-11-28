@@ -88,3 +88,41 @@ export function validateMarkup(t: string): string | null {
   const unclosed = stack.pop();
   return unclosed ? `unclosed <${unclosed.tag}>` : null;
 }
+
+/**
+ * Split marked text into its words, each still marked, so each word can be
+ * rendered (and animated) on its own with `<VerseText>`:
+ *
+ *   "The <n>LORD</n> <i>is</i> my shepherd" → ["The", "<n>LORD</n>", "<i>is</i>", "my", "shepherd"]
+ *
+ * Words break at whitespace in the plain text. A word that spans two styles
+ * keeps the tags of each part ("<j>me</j>,"), and `<i>` and `<n>` stay inside
+ * `<j>` as in the source. The words' plain text, joined by single spaces, is
+ * the plain text with its whitespace collapsed; nothing else changes.
+ */
+export function splitMarkedWords(t: string): string[] {
+  const words: string[] = [];
+  let word = "";
+  for (const token of tokenizeVerse(t)) {
+    for (const part of token.text.split(/(\s+)/)) {
+      if (!part) continue;
+      if (/^\s+$/.test(part)) {
+        if (word) words.push(word);
+        word = "";
+      } else {
+        word += markRun(part, token);
+      }
+    }
+  }
+  if (word) words.push(word);
+  return words;
+}
+
+/** Wrap a run of plain text in its token's tags, `<j>` outermost. */
+function markRun(text: string, { italic, wj, divineName }: Omit<VerseToken, "text">): string {
+  let out = text;
+  if (italic) out = `<i>${out}</i>`;
+  if (divineName) out = `<n>${out}</n>`;
+  if (wj) out = `<j>${out}</j>`;
+  return out;
+}

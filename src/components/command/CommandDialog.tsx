@@ -7,7 +7,7 @@ import { CornerDownLeft, Search } from "lucide-react";
 import { Dialog } from "radix-ui";
 import { Kbd } from "@/components/primitives/Kbd";
 import { formatReference } from "@/lib/bible/reference";
-import { studyHref } from "@/lib/routes";
+import { ABOUT_HREF, studyHref } from "@/lib/routes";
 import { SITE } from "@/lib/site";
 import { CATEGORIES, STUDIES, getCategory } from "@/studies/registry";
 import { revelationVerse } from "./verse";
@@ -23,8 +23,8 @@ const itemClass =
   "flex min-h-11 cursor-default items-center gap-3 rounded-[8px] px-3 py-2 text-[14px] text-ink outline-none select-none data-[disabled=true]:cursor-not-allowed data-[disabled=true]:text-ink-muted data-[selected=true]:bg-paper-sunk";
 
 /**
- * The command palette: find a study, jump to a section, or a verse in
- * Revelation. `CommandPalette` loads this module the first time the palette
+ * The command palette: find a study, jump to a section or a page, or a verse
+ * in Revelation. `CommandPalette` loads this module the first time the palette
  * opens (see ./open.ts) and owns the shortcuts and the open state.
  */
 export function CommandDialog({ open, onOpenChange, opener }: CommandDialogProps) {
@@ -41,6 +41,32 @@ export function CommandDialog({ open, onOpenChange, opener }: CommandDialogProps
         (a, b) => Number(b.status === "live") - Number(a.status === "live"),
       ),
     [],
+  );
+
+  // The palette lists matches in the order they are written, so a query that
+  // names a page puts the pages first.
+  const pagesFirst = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return q.length >= 2 && ["about", SITE.name.toLowerCase()].some((name) => name.startsWith(q));
+  }, [query]);
+
+  const pages = (
+    <Command.Group heading="Pages">
+      <Command.Item
+        value={`About ${SITE.name}`}
+        keywords={["about", "principles", "the text stays as it is", "how it's built", "contributing", "licences", "Soli Deo Gloria"]}
+        onSelect={() => go(ABOUT_HREF)}
+        className={itemClass}
+      >
+        <span className="min-w-0 flex-1">
+          <span className="block font-medium">About {SITE.name}</span>
+          <span className="block truncate text-[12.5px] text-ink-muted">
+            What it is, the principles it keeps, how it&rsquo;s built, and how to help
+          </span>
+        </span>
+        <span className="shrink-0 text-[12px] text-ink-muted">Page</span>
+      </Command.Item>
+    </Command.Group>
   );
 
   function close() {
@@ -122,6 +148,8 @@ export function CommandDialog({ open, onOpenChange, opener }: CommandDialogProps
                 </Command.Group>
               ) : null}
 
+              {pagesFirst ? pages : null}
+
               <Command.Group heading="Studies">
                 {studies.map((study) => (
                   <Command.Item
@@ -159,6 +187,8 @@ export function CommandDialog({ open, onOpenChange, opener }: CommandDialogProps
                   </Command.Item>
                 ))}
               </Command.Group>
+
+              {pagesFirst ? null : pages}
             </Command.List>
           </Command>
         </Dialog.Content>

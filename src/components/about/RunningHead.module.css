@@ -1,0 +1,31 @@
+/* The section's name settles in as the reader crosses into it. */
+.title {
+  display: inline-block;
+  animation: enter 280ms var(--ease-out-quint);
+}
+
+.menu {
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+  animation: menu 200ms var(--ease-out-quint);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+@keyframes menu {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title,
+  .menu {
+    animation: none;
+  }
+}

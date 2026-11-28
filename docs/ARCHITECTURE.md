@@ -45,6 +45,7 @@ pieces fit, and why.
 src/
   app/                 routes only, kept thin
     page.tsx           the hub: cover, contents, thumb index
+    about/             the About page
     read/…             (next) the KJV reader, 1,189 prerendered chapter pages
     studies/<slug>/    one route per study
   studies/
@@ -53,7 +54,8 @@ src/
     <slug>/            a study's own components, data and hooks
   components/
     shell/             StudyShell: the frame every study shares
-    hub/               the index page
+    hub/               the index page, and the site's navigation and footer
+    about/             the About page: its opening figure, sections and scroll choreography
     bible/             VerseText, Passage
     device/            device sorting before first paint, and the phone gate
     primitives/        Kbd and other tiny pieces
