@@ -41,7 +41,7 @@ function describe(copy: OfflineCopy, online: boolean): { text: string; saved: bo
 }
 
 /**
- * One line under "Works offline" on the hub: whether this device has the
+ * One line under "Works offline" on the About page: whether this device has the
  * site saved, and since when. Empty until the browser can say, with the
  * line's height held so nothing moves.
  */

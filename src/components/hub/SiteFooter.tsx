@@ -18,11 +18,11 @@ const iconLink =
  * contributors, where to follow the project, and the dedication: the motto,
  * linked to Psalm 115:1 with the verse (read from the KJV data) as its title.
  * One row where it fits; in a narrower window the icons and copyright wrap
- * to a second row, right-aligned, so no link breaks mid-phrase. The Sources
- * section above it carries the credits.
+ * to a second row, right-aligned, so no link breaks mid-phrase. Sources leads
+ * to every credit, study by study, on `/sources`.
  *
- * On the index its section links scroll; on any other page (`page`, with the
- * id of that page's top as `top`) they lead back to the index.
+ * On the index All studies scrolls; on any other page (`page`, with the id of
+ * that page's top as `top`) it leads back to the index.
  */
 export function SiteFooter({ page = "index", top = "cover" }: { page?: "index" | "about" | "sources"; top?: string }) {
   const ref = toReference(SITE.dedication.verse);
@@ -68,9 +68,9 @@ export function SiteFooter({ page = "index", top = "cover" }: { page?: "index" |
                       Sources
                     </a>
                   ) : (
-                    <IndexLink onIndex={onIndex} id="sources">
+                    <Link className={link} href={SOURCES_HREF}>
                       Sources
-                    </IndexLink>
+                    </Link>
                   )}
                 </li>
                 <li>

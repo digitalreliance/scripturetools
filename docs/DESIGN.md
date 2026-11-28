@@ -100,10 +100,11 @@ single accented word inside a headline, no `→` glued to button text, no
   fixed to the right edge: one tab per category, the current one pulled out.
 - The cover's **navigation** (`SiteNav`, shared by the index and the About
   page) is one row of 36 px controls on the control radius, every item on one
-  centre line: the wordmark (home), then Studies, **About**, Sources and
+  centre line: the wordmark (home), then Studies, **About** and
   **Contribute**, a hairline, and Search. The page the reader is on is marked
-  in ink with a hairline under it. Off the index, Studies and Sources lead
-  back to their sections there. Contribute is the same
+  in ink with a hairline under it. Off the index, Studies leads back to the
+  contents there. Sources has no place in the bar: the footer, the About
+  page and the search palette lead to `/sources`. Contribute is the same
   menu every study has, with GitHub's mark; on the hub it is about the whole
   project and opens by saying plainly that the project is free and open
   source. It is never filled or coloured: the cover's one filled button is
@@ -111,9 +112,8 @@ single accented word inside a headline, no `→` glued to button text, no
 - Live studies appear as large **plates** (a live preview in the study's own
   palette). Planned studies appear as compact contents rows. Hierarchy comes from
   status, not from identical cards.
-- The pages end with **Sources** (every credit) and then the hub's only
-  footer, one quiet row: the wordmark (back to the cover), All studies,
-  About, Sources, Contribute, Report a mistake, then X and GitHub, the
+- The pages end with the hub's only footer, one quiet row: the wordmark (back to the cover), All studies,
+  About, Sources (`/sources`, every credit), Contribute, Report a mistake, then X and GitHub, the
   copyright and *Soli Deo Gloria* (linked to Psalm 115:1). In a window too
   narrow for one row, X, GitHub and the copyright wrap to a second row,
   right-aligned; links never break mid-phrase. The About page ends with the
@@ -268,8 +268,9 @@ says so only where it matters:
   status bar starts with **Offline** (a crossed-out cloud and the word), and
   the Contribute menu opens with a note that its GitHub links need a
   connection. Nothing is disabled: Share still works offline.
-- **The hub** says, under Sources, that the site works offline and how to
-  keep it on an iPad, then one line for this device, with a dot like a
+- **The About page** says, under "One frame for every study", that the site
+  works offline (and, beside it, how to keep it on an iPad), then one line for
+  this device, with a dot like a
   study's status: filled when saved ("Saved on this device today"), hollow
   while saving or when it can't be. Offline, the line says the reader is
   reading the saved copy.

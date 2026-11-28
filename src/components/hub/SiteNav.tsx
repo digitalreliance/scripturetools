@@ -3,7 +3,7 @@ import { Wordmark } from "@/components/brand/BrandMark";
 import { SearchButton } from "@/components/command/SearchButton";
 import { SiteContributeMenu } from "@/components/shell/ContributeMenu";
 import { cn } from "@/lib/cn";
-import { ABOUT_HREF, HOME_HREF, SOURCES_HREF } from "@/lib/routes";
+import { ABOUT_HREF, HOME_HREF } from "@/lib/routes";
 
 /** Every control in the bar is 36 px tall on the 8 px control radius; links get the same hit area. */
 const navLink =
@@ -15,9 +15,9 @@ const current =
 
 /**
  * The site's navigation, on a dark cover: the wordmark (home), then Studies,
- * About, Sources and Contribute, a hairline, and Search. On the index, Studies
- * and Sources scroll to their sections; on any other page they lead back to
- * them.
+ * About and Contribute, a hairline, and Search. On the index, Studies scrolls
+ * to the contents; on any other page it leads back to them. Sources and
+ * licences are reached from the footer and the About page.
  */
 export function SiteNav({ page, className }: { page: "index" | "about" | "sources"; className?: string }) {
   const onIndex = page === "index";
@@ -35,16 +35,6 @@ export function SiteNav({ page, className }: { page: "index" | "about" | "source
         <Link href={ABOUT_HREF} aria-current={page === "about" ? "page" : undefined} className={cn(navLink, page === "about" && current)}>
           About
         </Link>
-        {/* In a narrow window, Sources waits in the footer. */}
-        {page === "sources" ? (
-          <Link href={SOURCES_HREF} aria-current="page" className={cn(navLink, current, "max-md:hidden")}>
-            Sources
-          </Link>
-        ) : (
-          <SectionLink onIndex={onIndex} id="sources" className="max-md:hidden">
-            Sources
-          </SectionLink>
-        )}
         <SiteContributeMenu tone="cover" collapse />
         <span aria-hidden className="mx-3 h-5 w-px bg-cover-line max-sm:hidden" />
         <SearchButton tone="cover" collapse />

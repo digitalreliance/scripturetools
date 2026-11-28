@@ -1,6 +1,8 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { VerseText } from "@/components/bible/VerseText";
 import { StudyIllustration } from "@/components/hub/illustrations";
+import { OfflineCopyStatus } from "@/components/offline/OfflineCopyStatus";
 import { Kbd } from "@/components/primitives/Kbd";
 import { formatReference, toReference } from "@/lib/bible/reference";
 import { readPassage } from "@/lib/bible/server";
@@ -15,7 +17,8 @@ import type { SectionProps } from "../sections";
 /** Widths of the outline's rows in the miniature, as fractions: a sketch, not data. */
 const OUTLINE = [0.92, 0.7, 0.84, 0.62, 0.78, 0.55, 0.88, 0.66, 0.74, 0.5, 0.8];
 
-const FEATURES = [
+/** Each feature's text, and anything that follows it (a live line for this device). */
+const FEATURES: { title: string; text: ReactNode; after?: ReactNode }[] = [
   {
     title: "On a computer or an iPad",
     text: "By mouse, keyboard or touch. An iPad can keep it on its home screen and open it like an app.",
@@ -34,6 +37,11 @@ const FEATURES = [
     ),
   },
   { title: "A link for every view", text: "Share exactly what you are looking at, down to the verse." },
+  {
+    title: "Works offline",
+    text: "Every study is saved to your device the first time you visit, so it opens on a plane or out of signal.",
+    after: <OfflineCopyStatus className="mt-2" />,
+  },
 ];
 
 /**
@@ -139,11 +147,13 @@ export function OneFrame({ id, number, title }: SectionProps) {
 
       {study ? <Miniature study={study} verse={{ ref: formatReference(ref), text: verse.t }} /> : null}
 
-      <ul className="mt-16 grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-16 grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-6">
+        {/* Three across, then two: a row of thirds over a row of halves. */}
         {FEATURES.map((f, i) => (
-          <Reveal as="li" key={f.title} delay={i * 90} className="border-t border-paper-line py-5">
+          <Reveal as="li" key={f.title} delay={i * 90} className={cn("border-t border-paper-line py-5", i < 3 ? "lg:col-span-2" : "lg:col-span-3")}>
             <h3 className="text-[16px] font-semibold tracking-[-0.01em]">{f.title}</h3>
             <p className="mt-1.5 text-[15px] leading-relaxed text-ink-muted">{f.text}</p>
+            {f.after}
           </Reveal>
         ))}
       </ul>

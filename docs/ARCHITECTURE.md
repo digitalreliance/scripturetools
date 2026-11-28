@@ -197,7 +197,7 @@ copy whole, so a saved page never points at a missing file. A change to
 takes over. There is no build step and no list of files to keep in step:
 the worker finds them in what the site serves.
 
-**What the reader sees.** The hub's Sources say the site works offline,
+**What the reader sees.** The About page says the site works offline,
 with a line for this device ("Saved on this device today"). A study's
 status bar starts with "Offline" while there is no connection, and the
 Contribute menu says its GitHub links need one. Opened from the home
@@ -209,7 +209,7 @@ removed, so development never runs on yesterday's code.
 **Testing it.** `src/lib/offline/__tests__/sw.test.ts` runs `public/sw.js`
 against a stand-in browser: saving, answering offline, a deploy, a save cut
 short. In a real browser, run `npm run build && npm start`, open the site,
-wait for "Saved on this device" under Sources, then turn the network off in
+open `/about`, wait for "Saved on this device" under "Works offline", then turn the network off in
 the developer tools (or stop the server) and reload. Development builds
 don't save anything.
 
