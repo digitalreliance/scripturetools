@@ -10,7 +10,7 @@
 export interface BlockFlow {
   /** Start a new page with this block. */
   breakBefore?: boolean;
-  /** Keep on the same page as the block after it, as a heading keeps with its text. */
+  /** Keep on the same page as the block after it, as a heading keeps with its text. Chains: each kept block brings the next. */
   keepWithNext?: boolean;
 }
 
@@ -30,7 +30,9 @@ export function paginate(
   let used = 0;
   blocks.forEach((block, i) => {
     const height = page.length ? (heights[i] ?? 0) : (topHeights[i] ?? 0);
-    const next = block.keepWithNext ? (heights[i + 1] ?? 0) : 0;
+    // A block that keeps with the next brings the whole chain of kept blocks with it, up to the first that doesn't keep.
+    let next = 0;
+    for (let j = i; blocks[j]?.keepWithNext && j + 1 < blocks.length; j++) next += heights[j + 1] ?? 0;
     // Half a pixel of give for the rounding of measured heights.
     const full = used + height + next > capacity + 0.5;
     if (page.length && (block.breakBefore || full)) {

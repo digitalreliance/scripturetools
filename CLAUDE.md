@@ -102,8 +102,11 @@ Read `node_modules/next/dist/docs/` when unsure; this version differs from older
     translation prompts, so the user can start a new session for it.
   - Make it with the print kit, from the study's own data, quoting the KJV only from the data. Open
     with `PrintCover` and end with `PrintBackPage` (the project's name and the dedication: the glory is
-    God's alone, the work carries no one's name). Design it for the study, with as many pages as it
-    needs, and check every page on Letter and A4.
+    God's alone, the work carries no one's name). Design it for the study and check every page on
+    Letter and A4.
+  - A guide to the Bible, not a copy: print short passages in full (`PrintPassage`, at most 300 words
+    each) and point to longer ones (`PrintReference`); never a whole book; at most 6,000 words in full
+    and about 40 pages per printout (`SCRIPTURE_BUDGET`), with a test of its own that checks it.
   - List it in `PRINTOUTS` (`src/print/printouts.ts`) with `made`; when the study's `updated` passes
     that date, the Printouts page marks it "Needs a look" until it is brought in step.
 - Contribute links (GitHub issue forms in `.github/ISSUE_TEMPLATE`) are built in

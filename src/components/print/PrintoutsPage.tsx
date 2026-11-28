@@ -100,8 +100,9 @@ export function PrintoutsPage() {
               Every study, on paper
             </h1>
             <p className="mt-6 max-w-[58ch] text-[17px] leading-[1.6] text-cover-muted md:text-[18px]">
-              Each study has a printout made to be read beside your Bible: its pictures redrawn for paper, its passages in
-              full, and room for your notes. Printed together, in the order below, they make one book.
+              Each study has a printout made to be read beside your Bible: its pictures redrawn for paper, the short
+              passages it turns on printed in full, and room for your notes. Printed together, in the order below, they
+              make one book.
             </p>
             <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-5">
               {[
@@ -207,7 +208,7 @@ export function PrintoutsPage() {
                 },
                 {
                   title: "Made for paper",
-                  body: "Not a picture of the screen: the study’s drawings redrawn for print, its passages set in full in the King James text, boxes to tick and lines to write on.",
+                  body: "Not a picture of the screen: the study’s drawings redrawn for print, short passages set in full in the King James text and longer ones pointed to in your Bible, boxes to tick and lines to write on.",
                 },
                 {
                   title: "Kept in step",

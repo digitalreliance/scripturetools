@@ -3,8 +3,9 @@
 Every study on Scripture Tools has a **printout**: the study set on pages, made
 to be printed and studied beside the Bible. A printout is not a picture of the
 screen. It is what a student needs on paper to work through the study with a
-Bible open: its pictures redrawn for print, the passages it is about printed in
-full, boxes to tick and lines to write on.
+Bible open: its pictures redrawn for print, the short passages it turns on
+printed in full (longer ones pointed to, to read in that Bible), boxes to tick
+and lines to write on.
 
 Printed together, the printouts make **one book**. Every printout shares the
 same pages, type, running heads and folios, opens with the same kind of cover
@@ -29,19 +30,22 @@ first: it applies to paper as much as to the screen.
    computed numbers as its study, and quotes the King James text only from the
    installed data (`readPassage`, the study's payload), never retyped. Nothing
    is paraphrased, shortened or changed.
-4. **Show, don't teach; name what comes from outside the text.** The same three
+4. **A guide to the Bible, not a copy of it.** Short passages in full, longer
+   ones by reference, never a whole book, and about 40 pages at most (see
+   [How much of the Bible to print](#how-much-of-the-bible-to-print)).
+5. **Show, don't teach; name what comes from outside the text.** The same three
    commitments as the site. A printout's words explain how to read the picture,
    never what to believe; every source is credited on its pages, and an unknown
    maker says so (`Gathered from unknown internet sources.`, with
    `CreditRequest`).
-5. **No one's name, God's glory.** Each printout names the project it comes
+6. **No one's name, God's glory.** Each printout names the project it comes
    from, on its cover and the foot of every page, and ends with the project's
    dedication: *Soli Deo Gloria*, Psalm 115:1 read from the KJV data, and the
    line that the work carries no one's name. The back page (`PrintBackPage`)
    does this for every printout; don't write another.
-6. **The best version you can make.** Each printout is designed for its study:
-   as many pages as it needs, laid out for how a student will use it. Take the
-   time a book designer would.
+7. **The best version you can make.** Each printout is designed for its study:
+   the pages it needs, within the budget, laid out for how a student will use
+   it. Take the time a book designer would.
 
 ## How it is built
 
@@ -55,7 +59,9 @@ src/components/print/
   paper.ts               the page: Letter or A4, one type area (170 × 236 mm) for both
   paginate.ts            how blocks fall into pages (tested)
   parts.tsx              what a printout is written with: sections, prose, facts, numbers,
-                         figures, callouts, lists, tick boxes, ruled lines, passages of Scripture
+                         figures, callouts, lists, tick boxes, ruled lines, short passages of Scripture
+  Reference.tsx          PrintReference: a longer passage pointed to, to read in the Bible
+  budget.ts              SCRIPTURE_BUDGET: how much Scripture a printout prints in full, and how many pages
   Cover.tsx              PrintCover: the first page of every printout
   BackPage.tsx           PrintBackPage (notes and the colophon) and PrintNotesPage
   PrintoutsPage.tsx      /printouts: every printout, in book order, and where each stands
@@ -92,6 +98,38 @@ count, Letter or A4 (remembered for every printout), All printouts, and Print.
 The pages scale to the window, so a printout opens on a phone too. **In
 print**, only the pages remain.
 
+## How much of the Bible to print
+
+A printout is a guide to studying the Bible, not a copy of it. The student has
+a Bible open beside it, so a printout prints what the study needs on the page
+in front of them, and points to the rest. Whole books are never printed, and a
+single printout never runs to more than about 40 pages.
+
+| Print | When | How |
+|---|---|---|
+| **In full** | The study is about the passage's own words: set side by side with another, marked up (shared words, a pattern), or counted. And it is short: at most 300 words, about a dozen verses or half an average chapter. Psalm 23 or a stanza of Psalm 119 fits; a chapter doesn't. | `PrintPassage` |
+| **By reference** | Anything longer: a chapter, a story, a list (a genealogy, a journey's stops, the tabernacle's measurements). Give the reference, how many verses, a box to tick once read, and the few words that matter, quoted exactly. | `PrintReference` |
+| **As a place** | Where the study is about where things are (an index by chapter, a map's stops), the references alone. | a table of references |
+
+For the whole printout, the passages printed in full add up to at most 6,000
+words (about 15 of its pages), and the printout to about 40 pages. If a design
+would print more, choose: print in full only the passages the study sets side
+by side, and point to the rest.
+
+The kit holds the line (`SCRIPTURE_BUDGET`, `src/components/print/budget.ts`):
+
+- `PrintPassage` refuses a passage over 300 words: the build stops and names it.
+- `PrintReference` checks its quoted words against the KJV text of the passage.
+- `PrintDocument` warns in the browser's console past 40 pages.
+- Each printout has a test that adds up what it prints in full against the
+  budget, as Revelation's mirror's does
+  (`src/studies/revelation-chiasm/print/__tests__/budget.test.ts`).
+
+Revelation's mirror prints both halves of all 51 pairs, because reading them
+side by side is the study: 102 passages of at most 5 verses (156 words), 4,072
+words in all, about a third of Revelation, in 30 pages. Its index of every
+passage by chapter points to the rest of the book by reference.
+
 ## Making a printout
 
 Start from the prompt (`npm run printouts -- prompt <slug>`), then:
@@ -108,7 +146,7 @@ Start from the prompt (`npm run printouts -- prompt <slug>`), then:
    | What this study shows | The idea, explained once, with a drawing; how the printout is arranged |
    | The picture | The study's views redrawn for print: static, labelled, readable at print size |
    | At a glance | Every item in one table, with a box to tick as the student reads each in their Bible |
-   | In full | Each item with its passages printed in full (`PrintPassage`), and a line for notes |
+   | In full | Each item with its short passages printed in full (`PrintPassage`), longer ones by reference (`PrintReference`), and a line for notes |
    | How it is made | How the numbers are counted, with the key ones set large (`PrintNumbers`) |
    | Where it differs | Where a source and the KJV disagree |
    | Keep in mind, and sources | What comes from outside the text, and every source with its licence |
@@ -119,15 +157,18 @@ Start from the prompt (`npm run printouts -- prompt <slug>`), then:
    that builds its blocks from the study's data with the parts in
    `src/components/print/parts.tsx` and renders `PrintDocument`. Redraw the
    study's pictures as static SVG in `print/figures.tsx`; the study's own
-   drawings can be reused where they read well on paper.
+   drawings can be reused where they read well on paper. Add
+   `print/__tests__/budget.test.ts`, adding up the Scripture it prints in full
+   against `SCRIPTURE_BUDGET`.
 4. **Add the route**, `src/app/studies/<slug>/print/page.tsx`, rendering it
    with `metadata` (its title names the PDF a browser saves).
 5. **List it** in `PRINTOUTS` (`src/print/printouts.ts`) with today's date as
    `made`. The study's top bar shows Print, and the Printouts page lists it.
 6. **Check every page**, on screen and in print, on Letter and on A4: nothing
    outlined in red, nothing cut off, no page nearly empty that needn't be,
-   every running head right. Print to PDF from the browser and read it at full
-   size. Then `npm test`, `npm run typecheck`, `npm run lint`.
+   every running head right, and no more than about 40 pages. Print to PDF
+   from the browser and read it at full size. Then `npm test`,
+   `npm run typecheck`, `npm run lint`.
 
 ### Design rules for paper
 
@@ -170,10 +211,11 @@ Make the printout for the study "Revelation's mirror" (/studies/revelation-chias
 src/studies/revelation-chiasm). Follow docs/PRINTING.md: in English only, built with the print kit
 from the study's own data, every verse quoted exactly from the installed King James text. Make it
 the best printed version of this study you can design: work out what a student needs on paper to
-study it beside their Bible (its pictures redrawn for print, its passages in full, room to write),
-take as many pages as that needs, and keep it one piece with the other printouts in the book.
-Check every page on screen and in print, on Letter and on A4, so nothing runs off a page, then run
-npm test, npm run typecheck and npm run lint.
+study it beside their Bible (its pictures redrawn for print, short passages in full and longer ones
+by reference, room to write), take the pages that needs within the guide's budget (never a whole
+book, about 40 pages at most), and keep it one piece with the other printouts in the book. Check
+every page on screen and in print, on Letter and on A4, so nothing runs off a page, then run npm
+test, npm run typecheck and npm run lint.
 ```
 
 `npm run printouts` lists every live study's printout and prints a prompt for

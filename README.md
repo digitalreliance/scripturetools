@@ -37,7 +37,7 @@ computer or an iPad, by mouse, keyboard or touch, and an iPad can keep it on its
 home screen. The site saves itself to your device on your first visit, so every
 study still opens without a connection. Every study also has a
 [printout](https://scripturetools.vercel.app/printouts): the study set on pages
-to print and study beside your Bible, with its passages in full and room for
+to print and study beside your Bible, with its key passages and room for
 notes. Printed together, the printouts make one book. On a phone you can browse every study
 and send one to a bigger screen. You can search for any study, book or verse from anywhere with
 <kbd>⌘K</kbd>, and every view has a link you can share.

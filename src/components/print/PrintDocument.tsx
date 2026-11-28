@@ -16,6 +16,7 @@ import { BrandMark } from "@/components/brand/BrandMark";
 import { cn } from "@/lib/cn";
 import { PRINTOUTS_HREF } from "@/lib/routes";
 import { SITE } from "@/lib/site";
+import { SCRIPTURE_BUDGET } from "./budget";
 import { assemble, paginate, sectionPages, type PageSlot } from "./paginate";
 import { likelyPaper, margins, PAPER_IDS, PAPER_STORAGE_KEY, PAPERS, pageRule, type Paper } from "./paper";
 import styles from "./print.module.css";
@@ -173,6 +174,12 @@ export function PrintDocument({
       const over = body.scrollHeight > body.clientHeight + 1;
       body.toggleAttribute("data-overflow", over);
       if (over) console.warn(`Printout: page ${body.dataset.pageBody} runs past its foot. Split its blocks.`);
+    }
+    if (pages.length > SCRIPTURE_BUDGET.pages) {
+      console.warn(
+        `Printout: ${pages.length} pages, more than the ${SCRIPTURE_BUDGET.pages} a printout should come to. ` +
+          "Point to longer passages with PrintReference rather than printing them (docs/PRINTING.md).",
+      );
     }
   });
 

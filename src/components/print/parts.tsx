@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Passage, type PassageVerseInput } from "@/components/bible/Passage";
 import { cn } from "@/lib/cn";
+import { assertPrintable } from "./budget";
 
 /**
  * The parts a printout is written with, so every printout in the book reads
@@ -154,6 +155,10 @@ export function PrintQuote({ children, christ }: { children: ReactNode; christ?:
  * numbers, the translators' supplied words in italic and the words of Christ
  * in red. `highlight` phrases are underlined in `color` (and keep a faint
  * tint), so they show on a black-and-white printer too.
+ *
+ * Only a short passage is printed in full (SCRIPTURE_BUDGET.passageWords,
+ * ./budget.ts): a longer one stops the build. Point to it with
+ * PrintReference instead (./Reference.tsx).
  */
 export function PrintPassage({
   verses,
@@ -171,6 +176,9 @@ export function PrintPassage({
   className?: string;
   style?: CSSProperties;
 }) {
+  const first = verses[0];
+  const last = verses[verses.length - 1];
+  if (first && last) assertPrintable(verses, `The passage ${first.chapter}:${first.n}–${last.chapter}:${last.n}`);
   return (
     <div
       className={cn(

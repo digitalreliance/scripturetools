@@ -93,6 +93,8 @@ describe("the printout hand-off prompt", () => {
     expect(prompt).toContain("docs/PRINTING.md");
     expect(prompt).toContain("English only");
     expect(prompt).toContain("best printed version");
+    expect(prompt).toContain("longer ones by reference");
+    expect(prompt).toContain("never a whole book");
     expect(prompt).toMatch(/Letter and on A4/);
   });
 

@@ -426,6 +426,10 @@ book, so they share one design, the site's own carried onto paper:
 - **Ink.** Black on white; colour only for data, always beside a letter or
   label so it survives a black-and-white printer; shared words underlined,
   not only tinted. Hairlines of 0.2 mm that a home printer keeps. No shadows.
+- **Scripture.** Short passages in full, set like the screen's (Baskerville,
+  supplied words in italic, words of Christ in red); longer ones pointed to
+  by reference, with a box to tick once read and the key words quoted. Never a
+  whole book; about 40 pages at most (`docs/PRINTING.md`).
 - **For a pencil.** Tick boxes beside what a student reads, a line for notes
   beside each item, pages of ruled lines at the back.
 - **On screen** the pages lie on a desk (`paper-sunk`) under a bar: back to

@@ -26,7 +26,8 @@ export function printoutPrompt(row: PrintoutRow): string {
     `Make the printout for the study "${study.title}" (${studyHref(study.slug)}, code in ${code}). ` +
     `Follow docs/PRINTING.md: in English only, built with the print kit from the study's own data, every verse quoted exactly from the ` +
     `installed King James text. Make it the best printed version of this study you can design: work out what a student needs on paper to ` +
-    `study it beside their Bible (its pictures redrawn for print, its passages in full, room to write), take as many pages as that needs, ` +
-    `and keep it one piece with the other printouts in the book. ${checks}`
+    `study it beside their Bible (its pictures redrawn for print, short passages in full and longer ones by reference, room to write), ` +
+    `take the pages that needs within the guide's budget (never a whole book, about 40 pages at most), and keep it one piece with the ` +
+    `other printouts in the book. ${checks}`
   );
 }

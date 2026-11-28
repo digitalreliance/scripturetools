@@ -21,6 +21,10 @@ describe("paginate", () => {
     expect(paginate([{}, { keepWithNext: true }, {}], [50, 20, 40], 100)).toEqual([[0], [1, 2]]);
   });
 
+  it("moves a chain of kept blocks together: a heading, a note that keeps with the text, the text", () => {
+    expect(paginate([{}, { keepWithNext: true }, { keepWithNext: true }, {}], [50, 10, 15, 40], 100)).toEqual([[0], [1, 2, 3]]);
+  });
+
   it("measures a block at the top of a page without the space it drops there", () => {
     // The first block takes 50 under another block, but only 40 at the top of a page: room for the second after it.
     expect(paginate(flow(3), [50, 60, 55], 100)).toEqual([[0], [1], [2]]);

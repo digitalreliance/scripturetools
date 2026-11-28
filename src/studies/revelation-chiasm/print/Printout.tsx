@@ -17,6 +17,7 @@ import {
   printLine,
 } from "@/components/print/parts";
 import { PrintDocument, type PrintBlock, type PrintSectionInfo } from "@/components/print/PrintDocument";
+import { PrintReference } from "@/components/print/Reference";
 import { CreditRequest } from "@/components/primitives/CreditRequest";
 import { REPO_URL } from "@/lib/contribute";
 import { cn } from "@/lib/cn";
@@ -224,6 +225,21 @@ export function RevelationMirrorPrintout() {
   );
   for (const group of groups) {
     add("pairs", <GroupHead group={group} />, { keepWithNext: true });
+    if (group.levels.includes(centre)) {
+      // The centre's chapter is too long to print whole; point to it before the pairs that close in on it.
+      const chapter = Number(centre.first.ref.split(" ")[1].split(":")[0]);
+      const members = group.levels.flatMap((l) => [l.first, l.second]);
+      const inChapter = members.filter((m) => payload.verses[m.span.first - 1].c === chapter && payload.verses[m.span.last - 1].c === chapter);
+      add(
+        "pairs",
+        <PrintReference
+          reference={`REV ${chapter}`}
+          words="there appeared a great wonder in heaven"
+          note={`Read the chapter whole before these pairs: ${inChapter.length} of their ${members.length} passages lie in it, closing in on ${centreRef}.`}
+        />,
+        { keepWithNext: true },
+      );
+    }
     for (const level of group.levels) {
       add(
         "pairs",
