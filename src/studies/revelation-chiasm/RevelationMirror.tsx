@@ -1,13 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { BookOpen, ChartScatter, FoldHorizontal, Footprints, Pause, Rainbow, Rows3, X } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { BookOpen, ChartScatter, FoldHorizontal, Footprints, Pause, Rainbow, Rows3, Sparkles, X } from "lucide-react";
 import { Segmented, type SegmentedItem } from "@/components/shell/controls";
 import { StatusItem, ToolButton, ToolbarDivider } from "@/components/shell/parts";
 import { StudyShell } from "@/components/shell/StudyShell";
 import { cn } from "@/lib/cn";
 import { useHashParam } from "@/lib/hooks/use-hash-param";
-import type { StudyPalette } from "@/studies/palettes";
+import type { Study } from "@/studies/registry";
+import { mirrorAbout } from "./About";
 import { formatNumber, revRef } from "./format";
 import { Inspector } from "./Inspector";
 import styles from "./mirror.module.css";
@@ -35,6 +36,11 @@ function isTyping(target: EventTarget | null): boolean {
   return target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName);
 }
 
+/** Keys pressed inside a dialog (the About, search) belong to it, not to the study behind it. */
+function inDialog(target: EventTarget | null): boolean {
+  return target instanceof Element && target.closest('[role="dialog"]') !== null;
+}
+
 /** The level whose passage contains a verse, or else the nearest one. */
 function levelForOrdinal(levels: LevelView[], ordinal: number): LevelView {
   let best = levels[levels.length - 1];
@@ -53,15 +59,15 @@ function levelForOrdinal(levels: LevelView[], ordinal: number): LevelView {
 
 export function RevelationMirror({
   payload,
-  slug,
-  title,
-  palette,
+  study,
+  figure,
 }: {
   payload: MirrorPayload;
-  slug: string;
-  title: string;
-  palette: StudyPalette;
+  study: Study;
+  /** The study's illustration, drawn on the server, for the About's hero. */
+  figure?: ReactNode;
 }) {
+  const { slug, title, palette } = study;
   const { levels } = payload;
   const byLetter = useMemo(() => new Map(levels.map((l) => [l.letter, l])), [levels]);
 
@@ -76,10 +82,10 @@ export function RevelationMirror({
   const [folded, setFolded] = useState(false);
   const [walking, setWalking] = useState(false);
   const [filter, setFilter] = useState("");
-  const [tab, setTab] = useState("pair");
   const [focusHalf, setFocusHalf] = useState<"first" | "second">("first");
   const [drawIn, setDrawIn] = useState(true);
   const [welcome, setWelcome] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
 
   const active = walking ? selected : (hover ?? selected);
 
@@ -88,7 +94,6 @@ export function RevelationMirror({
     (letter: string | null) => {
       setLevelParam(letter);
       setFocusHalf("first");
-      if (letter) setTab("pair");
     },
     [setLevelParam],
   );
@@ -157,7 +162,6 @@ export function RevelationMirror({
     }
     if (selectedLevel?.isCenter) setLevelParam(null);
     setHover(null);
-    setTab("pair");
     setWalking(true);
   }, [walking, selectedLevel, setLevelParam]);
 
@@ -178,7 +182,7 @@ export function RevelationMirror({
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
-      if (event.metaKey || event.ctrlKey || event.altKey || isTyping(event.target)) return;
+      if (event.metaKey || event.ctrlKey || event.altKey || isTyping(event.target) || inDialog(event.target)) return;
       const onControl = event.target instanceof HTMLElement && event.target.closest("button, a, [role=tab]");
       switch (event.key) {
         case "1":
@@ -223,6 +227,34 @@ export function RevelationMirror({
       setFocusHalf(half);
     },
     [setView],
+  );
+
+  // The About: every way out of it closes it first, then does what it says.
+  const about = useMemo(
+    () =>
+      mirrorAbout({
+        payload,
+        sources: study.sources ?? [],
+        figure,
+        onView: (next) => {
+          setAboutOpen(false);
+          setView(next);
+        },
+        onSelect: (letter) => {
+          setAboutOpen(false);
+          setWalking(false);
+          select(letter);
+        },
+        onWalk: () => {
+          setAboutOpen(false);
+          if (!walking) toggleWalk();
+        },
+        onShowWelcome: () => {
+          setAboutOpen(false);
+          setWelcome(true);
+        },
+      }),
+    [payload, study.sources, figure, setView, select, walking, toggleWalk],
   );
 
   const canvas = (() => {
@@ -315,14 +347,15 @@ export function RevelationMirror({
         <Inspector
           payload={payload}
           level={selectedLevel}
-          tab={tab}
-          onTab={setTab}
           onShowInText={showInText}
           onWalk={toggleWalk}
           onStep={step}
-          onShowWelcome={() => setWelcome(true)}
+          onShowAbout={() => setAboutOpen(true)}
         />
       }
+      about={about}
+      aboutOpen={aboutOpen}
+      onAboutOpenChange={setAboutOpen}
       status={
         <>
           <StatusItem label="Levels">{levels.length}</StatusItem>
@@ -348,7 +381,7 @@ export function RevelationMirror({
         {welcome ? (
           <section
             aria-labelledby="mirror-welcome"
-            className={cn(styles.sheet, "absolute bottom-6 left-6 z-20 w-[min(392px,calc(100%-3rem))] rounded-panel border border-s-line bg-s-raised p-5 shadow-float")}
+            className={cn(styles.sheet, "absolute bottom-6 left-6 z-20 w-[min(460px,calc(100%-3rem))] rounded-panel border border-s-line bg-s-raised p-5 shadow-float")}
           >
             <div className="flex items-start justify-between gap-4">
               <h2 id="mirror-welcome" className="text-[17px] leading-snug font-semibold tracking-[-0.01em] [font-stretch:108%]">
@@ -385,6 +418,17 @@ export function RevelationMirror({
                 }}
               >
                 Jump to the centre
+              </ToolButton>
+              <ToolButton
+                variant="outline"
+                className={styles.insight}
+                icon={<Sparkles aria-hidden className={styles.sparkle} />}
+                onClick={() => {
+                  dismissWelcome();
+                  setAboutOpen(true);
+                }}
+              >
+                More insight
               </ToolButton>
             </div>
           </section>

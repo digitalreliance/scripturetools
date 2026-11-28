@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { StudyIllustration } from "@/components/hub/illustrations";
 import { getStudyOrThrow } from "@/studies/registry";
 import { buildMirrorPayload } from "@/studies/revelation-chiasm/payload";
 import { RevelationMirror } from "@/studies/revelation-chiasm/RevelationMirror";
@@ -13,5 +14,7 @@ export const metadata: Metadata = {
 export default function RevelationChiasmPage() {
   // Read at build time; the client receives only Revelation and the structure.
   const payload = buildMirrorPayload();
-  return <RevelationMirror payload={payload} slug={study.slug} title={study.title} palette={study.palette} />;
+  // The study's drawing, for its About, is rendered here so none of the set ships as script.
+  const figure = <StudyIllustration id={study.illustration} palette={study.palette} className="block h-auto w-full" />;
+  return <RevelationMirror payload={payload} study={study} figure={figure} />;
 }

@@ -30,3 +30,6 @@ export const HOME_HREF = "/";
 /** The About page: what the project is, the principles it keeps, and how to help. */
 export const ABOUT_HREF = "/about";
 export const READER_HOME_HREF = "/read";
+
+/** What the service worker shows, offline, in place of a page it hasn't kept. */
+export const OFFLINE_HREF = "/offline";

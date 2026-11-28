@@ -13,13 +13,17 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { ChevronLeft, PanelBottom, PanelLeft, PanelRight } from "lucide-react";
+import { ChevronLeft, Info, PanelBottom, PanelLeft, PanelRight } from "lucide-react";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { cn } from "@/lib/cn";
 import { HOME_HREF } from "@/lib/routes";
 import { SITE } from "@/lib/site";
 import { paletteVars, type StudyPalette } from "@/studies/palettes";
+import type { StudyAboutContent } from "./about";
+import { AboutSheet } from "./AboutSheet";
 import { ContributeMenu } from "./ContributeMenu";
+import { OfflineStatus } from "./OfflineStatus";
+import { ToolButton } from "./parts";
 import { ShareButton } from "./ShareButton";
 import styles from "./StudyShell.module.css";
 
@@ -50,6 +54,20 @@ export interface StudyShellProps {
    * they chose. Docked panels are left as the reader set them.
    */
   selection?: string | null;
+  /**
+   * Bump this number to bring the inspector into view in whichever layout is
+   * on screen, for example from a button that points the reader to it.
+   */
+  revealInspector?: number;
+  /**
+   * The study's About: what it is, why it matters, how to read it (written
+   * with the parts in ./about). The shell adds an About button to the top bar
+   * and shows it as a sheet over the study.
+   */
+  about?: StudyAboutContent;
+  /** Whether the About is open, to open it from inside the study; leave out to let its button manage it. */
+  aboutOpen?: boolean;
+  onAboutOpenChange?: (open: boolean) => void;
   /** Status bar, left and right. Use <StatusItem> for labelled values. */
   status?: ReactNode;
   statusEnd?: ReactNode;
@@ -93,6 +111,11 @@ function isTyping(target: EventTarget | null): boolean {
   );
 }
 
+/** True for a key pressed inside a dialog (the About sheet, search): the study behind it shouldn't hear it. */
+function inDialog(target: EventTarget | null): boolean {
+  return target instanceof Element && target.closest('[role="dialog"]') !== null;
+}
+
 const clampShare = (share: number) => Math.min(INSPECTOR_SHARE.max, Math.max(INSPECTOR_SHARE.min, share));
 
 const panelToggle =
@@ -109,7 +132,9 @@ const panelToggle =
  * to a comfortable size (Tailwind's pointer-coarse).
  *
  * `[` and `]` show and hide the outline and the inspector, and Escape puts a
- * sliding outline away. Every study gets Share and Contribute in the top bar.
+ * sliding outline away. Every study gets Share and Contribute in the top bar
+ * (and About when it passes `about`), and an "Offline" note at the start of
+ * the status bar while there is no connection.
  */
 export function StudyShell({
   slug,
@@ -127,6 +152,10 @@ export function StudyShell({
   inspectorLabel = "Inspector",
   inspectorWidth = 336,
   selection = null,
+  revealInspector = 0,
+  about,
+  aboutOpen,
+  onAboutOpenChange,
   status,
   statusEnd,
   children,
@@ -138,6 +167,9 @@ export function StudyShell({
   const [panels, setPanels] = useState<Panels>(INITIAL_PANELS);
   const [share, setShare] = useState<number>(INSPECTOR_SHARE.initial);
   const [resizing, setResizing] = useState(false);
+  const [ownAboutOpen, setOwnAboutOpen] = useState(false);
+  const isAboutOpen = aboutOpen ?? ownAboutOpen;
+  const setAboutOpen = onAboutOpenChange ?? setOwnAboutOpen;
   const sidebarId = useId();
   const inspectorId = useId();
   const body = useRef<HTMLDivElement>(null);
@@ -173,6 +205,20 @@ export function StudyShell({
     }
   }
 
+  // A request to reveal the inspector opens it wherever it is closed; in the
+  // compact layout the outline makes way for it, as for a new choice.
+  const [shownReveal, setShownReveal] = useState(revealInspector);
+  if (revealInspector !== shownReveal) {
+    setShownReveal(revealInspector);
+    if (hasInspector) {
+      setPanels((p) =>
+        layout === "compact"
+          ? { ...p, compact: { sidebar: false, inspector: true } }
+          : { ...p, [layout]: { ...p[layout], inspector: true } },
+      );
+    }
+  }
+
   // The sliding outline takes focus when it opens, and gives it back to its
   // button when it closes, so a keyboard user is never left behind it.
   const wasCompactSidebarOpen = useRef(compactSidebarOpen);
@@ -186,7 +232,7 @@ export function StudyShell({
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
-      if (event.metaKey || event.ctrlKey || event.altKey || isTyping(event.target)) return;
+      if (event.metaKey || event.ctrlKey || event.altKey || isTyping(event.target) || inDialog(event.target)) return;
       if (event.key === "[" && hasSidebar) {
         event.preventDefault();
         toggleSidebar();
@@ -328,6 +374,21 @@ export function StudyShell({
           {actions}
           {search}
           {primaryAction}
+          {about ? (
+            <AboutSheet
+              slug={slug}
+              title={title}
+              palette={palette}
+              content={about}
+              open={isAboutOpen}
+              onOpenChange={setAboutOpen}
+              trigger={
+                <ToolButton icon={<Info aria-hidden />} title="About this study: what it is and how to read it" shortLabel="">
+                  About
+                </ToolButton>
+              }
+            />
+          ) : null}
           <ShareButton />
           <ContributeMenu slug={slug} title={title} />
           {inspector ? (
@@ -401,7 +462,10 @@ export function StudyShell({
       </div>
 
       <footer className="scroll-none flex min-w-0 items-center gap-5 overflow-x-auto border-t border-s-line bg-s-chrome px-3 text-[12px] text-s-muted">
-        <div className="flex shrink-0 items-center gap-5">{status}</div>
+        <div className="flex shrink-0 items-center gap-5">
+          <OfflineStatus />
+          {status}
+        </div>
         <div className="ml-auto flex shrink-0 items-center gap-5">{statusEnd}</div>
       </footer>
     </div>

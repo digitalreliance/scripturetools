@@ -211,6 +211,7 @@ export const STUDIES: readonly Study[] = [
     palette: PALETTES.chart,
     illustration: "chiasm",
     released: "2026-11-25",
+    updated: "2026-11-28",
     preview: "view=arcs",
     facts: [
       ["Book", "Revelation"],
