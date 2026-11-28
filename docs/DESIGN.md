@@ -223,7 +223,7 @@ Every study renders inside `StudyShell` (`src/components/shell`):
 │ ‹ Index │ Title        [view switch]   [tools]       [find] [action] │ 48
 ├───────────┬────────────────────────────────────────┬───────────────┤
 │ outline   │ canvas                                 │ inspector     │
-│ 264       │                                        │ 336, tabs     │
+│ 264       │                                        │ 336           │
 ├───────────┴────────────────────────────────────────┴───────────────┤
 │ status                                                     status │ 28
 └────────────────────────────────────────────────────────────────────┘
@@ -232,8 +232,8 @@ Every study renders inside `StudyShell` (`src/components/shell`):
 Under 1024 px the same frame rearranges (see **Desk and iPad**): the outline
 slides over the canvas and the inspector moves beneath it.
 
-The top bar always ends with **Share** and **Contribute** (before the
-inspector toggle). Share sends a link to the exact view, hash included: the
+The top bar always ends with **About** (when the study passes one; see
+below), **Share** and **Contribute**, before the inspector toggle. Share sends a link to the exact view, hash included: the
 share sheet under a finger, the clipboard elsewhere. **Contribute** is
 rendered by `StudyShell` from the study's `slug`. It offers to report a mistake or suggest an
 improvement (a GitHub issue prefilled with the study and the exact view, hash
@@ -246,6 +246,48 @@ its main interaction and visible focus, and a touch path through everything
 (see the touch rules). Panels collapse with `[` and `]`. Pass the shell the
 reader's current choice as `selection`, so that under 1024 px choosing
 something brings up the inspector.
+
+### A study's About
+
+Every study tells its own story in an **About** sheet: what it is, and above
+all why it is worth a reader's time. It opens from the top bar's About
+button (and from anywhere the study points to it, such as a welcome card's
+"More insight"), over the study, so there is room to read. The study passes
+`about` to `StudyShell` and writes its sections with the parts in
+`src/components/shell/about.tsx`; the shell does the rest:
+
+- **The hero:** the study's own illustration (rendered on the server and
+  passed in, playing its demo once as the sheet opens), "About this study",
+  the title, a one- or two-sentence lede saying what it is, and a few
+  labelled facts.
+- **The sections,** each with a heading, beside a contents list that marks
+  the one being read (where the sheet is 896 px or wider). Jumping there
+  never touches the URL hash.
+- **The closing row:** report a mistake or suggest an improvement, with the
+  exact view the reader came from.
+
+Write the sections in this order, leaving out any the study has no use for:
+
+| Section | What it holds |
+|---|---|
+| What it is | The idea the study shows, explained once, with a drawing if one helps (`AboutLead`, `AboutFigure`, `AboutProse`) |
+| Why it matters | A lead that tells the reader's story (the problem the study solves for them), then three or four things it lets them do (`AboutPoints`) |
+| How to read it | Each view or tool, as cards that open it (`AboutActions`), and any legend |
+| Where to start | Two to four places worth opening first, each a card that goes there |
+| How it is made | How the numbers are counted, with the key ones set large (`AboutNumbers`) |
+| Where it differs | Where a source and the KJV disagree, and how the study reads it (`AboutTable`) |
+| Keep in mind | What comes from outside the text and how far it reaches (`AboutCallout`) |
+| Sources | Every source, with its licence (`AboutSources`) |
+| Shortcuts | Every key, beside what it does (`AboutShortcuts`) |
+
+"Why it matters" is about the reader, never about a doctrine: what they can
+see, check or do with the study that they couldn't easily do with the page
+alone. Quote Scripture only in exact KJV words, set with `AboutQuote` (words
+of Christ in red), and keep the quotations in the study's data with a test
+that finds each in its verse. Every number in an About is computed, like
+everywhere else. Every card or button that acts on the study closes the sheet
+first. Keys pressed inside the sheet stay there: Space and the arrows scroll
+it, and the study's own shortcuts wait until it closes.
 
 ## Motion
 

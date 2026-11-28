@@ -84,6 +84,10 @@ A study (micro-app) is a feature folder plus a thin route. To add one:
 4. Add `src/app/studies/<slug>/page.tsx`: read whatever the page needs at build time,
    pass only that to the client component, export `metadata`.
 5. Keep shareable state in the hash with `useHashParam`.
+   Give it an About: pass `about` to `StudyShell`, written with the parts in
+   `src/components/shell/about.tsx` (what it is, why it matters, how to read it, where to
+   start, then its method, sources and keys; see "A study's About" in `docs/DESIGN.md`). Render
+   its illustration in the page and pass it in as the About's `figure`.
 6. Make it work on desk and iPad: follow the touch rules in `docs/DESIGN.md` (sizes
    under `pointer-coarse:`, hover gated with `canHover`, a button for every shortcut),
    and try it at 1440×900, iPad landscape (1180×820) and iPad upright (820×1180),

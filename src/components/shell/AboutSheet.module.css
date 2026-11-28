@@ -1,0 +1,34 @@
+/*
+ * The About sheet arrives in answer to the reader: the veil fades in and the
+ * sheet rises a little into place. Nothing moves while it is open, beyond
+ * the study's own drawing playing once in the hero.
+ */
+
+.overlay[data-state="open"] {
+  animation: veilIn 200ms ease-out;
+}
+
+.sheet[data-state="open"] {
+  animation: sheetIn 320ms var(--ease-out-quint);
+}
+
+@keyframes veilIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Tailwind centres the sheet with `translate`; this moves it with `transform`. */
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay[data-state="open"],
+  .sheet[data-state="open"] {
+    animation: none;
+  }
+}

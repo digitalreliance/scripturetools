@@ -66,6 +66,9 @@ Read `node_modules/next/dist/docs/` when unsure; this version differs from older
   under `pointer-coarse:`, gate hover with `canHover` (`src/lib/pointer.ts`), give every
   keyboard shortcut a button, pass `selection` to `StudyShell`, and check 1440×900,
   1180×820 and 820×1180. Device thresholds live in `SITE`; `devices.test.ts` keeps CSS in step.
+- Every study has an About sheet: pass `about` to `StudyShell`, written with the parts in
+  `src/components/shell/about.tsx` ("A study's About" in `docs/DESIGN.md`). Lead with what it is
+  and why it matters to the reader; quote only exact KJV words, kept in data and tested.
 - Contribute links (GitHub issue forms in `.github/ISSUE_TEMPLATE`) are built in
   `src/lib/contribute.ts`; keep their field ids in step with the forms.
 - The repository's owner is set once, in `SITE.repo` (`src/lib/site.ts`). Docs link to issues
