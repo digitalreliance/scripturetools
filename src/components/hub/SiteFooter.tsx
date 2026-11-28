@@ -8,7 +8,7 @@ import { siteMessages } from "@/i18n/messages";
 import { stripMarkup } from "@/lib/bible/markup";
 import { toReference } from "@/lib/bible/reference";
 import { readPassage } from "@/lib/bible/server";
-import { ABOUT_HREF, HOME_HREF, localizedHref, readerHref, SOURCES_HREF, TRANSLATIONS_HREF } from "@/lib/routes";
+import { ABOUT_HREF, HOME_HREF, localizedHref, PRINTOUTS_HREF, readerHref, SOURCES_HREF, TRANSLATIONS_HREF } from "@/lib/routes";
 import { GitHubMark, XMark } from "@/components/brand/SocialMarks";
 import { CONTRIBUTING_URL, newIssueUrl, REPO_URL, xProfileUrl } from "@/lib/contribute";
 import { SITE } from "@/lib/site";
@@ -26,7 +26,8 @@ const iconLink =
  * in a narrower window the icons and copyright wrap to a second row,
  * right-aligned, so no link breaks mid-phrase. Sources leads to every credit,
  * study by study, on `/sources`; Translations to which pages are in which
- * language, on `/translations`.
+ * language, on `/translations`; Printouts to every study set on pages, on
+ * `/printouts` (in English, as printouts are).
  *
  * On the index All studies scrolls; on any other page (`page`, with the id of
  * that page's top as `top`) it leads back to the index. Every word is in the
@@ -83,7 +84,7 @@ export function SiteFooter({
             </a>
             <nav aria-label={t.label} className="min-w-0">
               {/* One row from 1024 px; below that the links wrap, each whole. */}
-              <ul className="flex items-center gap-[22px] whitespace-nowrap max-lg:flex-wrap max-lg:gap-y-2.5 max-sm:gap-x-5">
+              <ul className="flex items-center gap-[18px] whitespace-nowrap max-lg:flex-wrap max-lg:gap-y-2.5 max-sm:gap-x-5">
                 <li>
                   <IndexLink onIndex={onIndex} href={`${localizedHref(HOME_HREF, locale)}#contents`}>
                     {t.allStudies}
@@ -92,6 +93,7 @@ export function SiteFooter({
                 <li>{pageItem("about", ABOUT_HREF, t.about)}</li>
                 <li>{pageItem("sources", SOURCES_HREF, t.sources)}</li>
                 <li>{pageItem("translations", TRANSLATIONS_HREF, t.translations)}</li>
+                <li>{pageItem("printouts", PRINTOUTS_HREF, t.printouts)}</li>
                 <li>
                   <a className={link} href={CONTRIBUTING_URL}>
                     {t.contribute}

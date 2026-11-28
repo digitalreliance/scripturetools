@@ -13,12 +13,13 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { ChevronLeft, Info, PanelBottom, PanelLeft, PanelRight } from "lucide-react";
+import { ChevronLeft, Info, PanelBottom, PanelLeft, PanelRight, Printer } from "lucide-react";
 import { BrandMark } from "@/components/brand/BrandMark";
 import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
-import { HOME_HREF, localizedHref, studyHref } from "@/lib/routes";
+import { HOME_HREF, localizedHref, printoutHref, studyHref } from "@/lib/routes";
 import { SITE } from "@/lib/site";
+import { hasPrintout } from "@/print/printouts";
 import { paletteVars, type StudyPalette } from "@/studies/palettes";
 import type { StudyAboutContent } from "./about";
 import { AboutSheet } from "./AboutSheet";
@@ -141,7 +142,8 @@ const panelToggle =
  *
  * `[` and `]` show and hide the outline and the inspector, and Escape puts a
  * sliding outline away. Every study gets the language menu, Share and
- * Contribute in the top bar (and About when it passes `about`), and an
+ * Contribute in the top bar (About when it passes `about`, and Print once
+ * it has a printout in src/print/printouts.ts), and an
  * "Offline" note at the start of the status bar while there is no connection.
  */
 export function StudyShell({
@@ -400,6 +402,18 @@ export function StudyShell({
             />
           ) : null}
           <ShareButton />
+          {hasPrintout(slug) ? (
+            // The printout is in English, whatever the study's language.
+            <Link
+              href={printoutHref(slug)}
+              hrefLang={locale === "en" ? undefined : "en"}
+              title="Print this study: its printout, set on pages to study beside your Bible"
+              aria-label="Print this study"
+              className="inline-flex size-8 shrink-0 items-center justify-center rounded-control text-s-ink transition-colors duration-120 hover:bg-s-raised active:bg-s-raised pointer-coarse:size-10"
+            >
+              <Printer aria-hidden className="size-4" />
+            </Link>
+          ) : null}
           <ContributeMenu slug={slug} title={title} />
           {inspector ? (
             <button

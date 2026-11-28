@@ -7,7 +7,7 @@ import { CornerDownLeft, Search } from "lucide-react";
 import { Dialog } from "radix-ui";
 import { Kbd } from "@/components/primitives/Kbd";
 import { formatReference } from "@/lib/bible/reference";
-import { ABOUT_HREF, localizedHref, SOURCES_HREF, studyHref, TRANSLATIONS_HREF } from "@/lib/routes";
+import { ABOUT_HREF, localizedHref, PRINTOUTS_HREF, SOURCES_HREF, studyHref, TRANSLATIONS_HREF } from "@/lib/routes";
 import { SITE } from "@/lib/site";
 import { CATEGORIES, STUDIES, getCategory } from "@/studies/registry";
 import { revelationVerse } from "./verse";
@@ -49,7 +49,7 @@ export function CommandDialog({ open, onOpenChange, opener }: CommandDialogProps
     const q = query.trim().toLowerCase();
     return (
       q.length >= 2 &&
-      ["about", "sources", "licences", "translations", "languages", "español", "spanish", SITE.name.toLowerCase()].some((name) =>
+      ["about", "sources", "licences", "translations", "languages", "español", "spanish", "printouts", SITE.name.toLowerCase()].some((name) =>
         name.startsWith(q),
       )
     );
@@ -95,6 +95,20 @@ export function CommandDialog({ open, onOpenChange, opener }: CommandDialogProps
           <span className="block font-medium">Translations</span>
           <span className="block truncate text-[12.5px] text-ink-muted">
             Which pages are in which language, and how to help translate
+          </span>
+        </span>
+        <span className="shrink-0 text-[12px] text-ink-muted">Page</span>
+      </Command.Item>
+      <Command.Item
+        value="Printouts"
+        keywords={["print", "printout", "printouts", "printable", "paper", "pdf", "book", "worksheet"]}
+        onSelect={() => go(PRINTOUTS_HREF)}
+        className={itemClass}
+      >
+        <span className="min-w-0 flex-1">
+          <span className="block font-medium">Printouts</span>
+          <span className="block truncate text-[12.5px] text-ink-muted">
+            Every study set on pages, to print and study beside your Bible
           </span>
         </span>
         <span className="shrink-0 text-[12px] text-ink-muted">Page</span>

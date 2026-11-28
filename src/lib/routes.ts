@@ -27,6 +27,14 @@ export function studyHref(slug: string): string {
   return `/studies/${slug}`;
 }
 
+/** A study's printout: the study set on pages, to print and study beside the Bible (docs/PRINTING.md). */
+export function printoutHref(slug: string): string {
+  return `${studyHref(slug)}/print`;
+}
+
+/** Every study's printout, in the order they make a book, and where each stands. */
+export const PRINTOUTS_HREF = "/printouts";
+
 export const HOME_HREF = "/";
 /** The About page: what the project is, the principles it keeps, and how to help. */
 export const ABOUT_HREF = "/about";

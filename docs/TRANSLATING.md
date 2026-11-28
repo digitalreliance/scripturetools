@@ -160,6 +160,10 @@ A study added in English needs nothing here: the Spanish index lists it with
 its English name and an "En inglés" tag until it is translated. Its catalogue
 entry (title and summary) is translated with the study.
 
+Printouts (`docs/PRINTING.md`) are English only and are not translated; the
+Translations page doesn't list them, or the Printouts page. A link to one from
+a translated page leads to the English, with `hrefLang="en"`.
+
 ## Handing a translation to a new session
 
 When a session finishes a new study or page in English, it ends its final

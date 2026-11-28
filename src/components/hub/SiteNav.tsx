@@ -8,7 +8,7 @@ import { fill } from "@/i18n/format";
 import { siteMessages } from "@/i18n/messages";
 import { hasPage } from "@/i18n/pages";
 import { cn } from "@/lib/cn";
-import { ABOUT_HREF, HOME_HREF, localizedHref, SOURCES_HREF, TRANSLATIONS_HREF } from "@/lib/routes";
+import { ABOUT_HREF, HOME_HREF, localizedHref, PRINTOUTS_HREF, SOURCES_HREF, TRANSLATIONS_HREF } from "@/lib/routes";
 import { SITE } from "@/lib/site";
 
 /** Every control in the bar is 36 px tall on the 8 px control radius; links get the same hit area. */
@@ -19,7 +19,7 @@ const navLink =
 const current =
   "text-cover-ink after:absolute after:inset-x-3 after:bottom-[5px] after:h-px after:bg-cover-ink/50 max-sm:after:inset-x-2";
 
-export type SitePage = "index" | "about" | "sources" | "translations";
+export type SitePage = "index" | "about" | "sources" | "translations" | "printouts";
 
 /** Each of the site's pages by its English path. */
 export const SITE_PAGE_PATHS: Record<SitePage, string> = {
@@ -27,6 +27,7 @@ export const SITE_PAGE_PATHS: Record<SitePage, string> = {
   about: ABOUT_HREF,
   sources: SOURCES_HREF,
   translations: TRANSLATIONS_HREF,
+  printouts: PRINTOUTS_HREF,
 };
 
 /**

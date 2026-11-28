@@ -20,6 +20,7 @@ export const en = {
     about: "About",
     sources: "Sources",
     translations: "Translations",
+    printouts: "Printouts",
     contribute: "Contribute",
     reportMistake: "Report a mistake",
     xComingSoon: "{name} on X, coming soon",

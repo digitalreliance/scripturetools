@@ -1,0 +1,273 @@
+/*
+ * A printout: pages of a fixed type area (170 × 236 mm, paper.ts), set by
+ * PrintDocument. On screen they lie on a desk, each a sheet of the chosen
+ * paper, scaled to fit the window. In print each page is the type area
+ * alone, and the @page rule's margins place it on the sheet.
+ *
+ * Sizes on the pages are physical (mm, pt): they print at exactly that size.
+ */
+
+.root {
+  --paper-w: 215.9mm;
+  --paper-h: 279.4mm;
+  --margin-x: 22.95mm;
+  --margin-y: 21.7mm;
+  --sheet-scale: 1;
+  /* Hairlines that survive a home printer. */
+  --print-line: #c9c5bc;
+  --scripture-wj: var(--color-rubric);
+  /* The study's drawings read their colours from these, as in the study. */
+  --s-ink: var(--color-ink);
+  --s-muted: var(--color-ink-muted);
+  --s-line: var(--print-line);
+  --s-canvas: #ffffff;
+  min-height: 100dvh;
+  background: var(--color-paper-sunk);
+  color: var(--color-ink);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* ── The bar above the desk ─────────────────────────────────────────────── */
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--color-paper-line);
+  background: var(--color-paper-raised);
+}
+
+.note {
+  margin: 0 auto;
+  max-width: 64ch;
+  padding: 20px 16px 0;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+  text-wrap: pretty;
+}
+
+/* ── The desk and its sheets ────────────────────────────────────────────── */
+
+.pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 20px 16px 72px;
+}
+
+.setting {
+  padding: 96px 0;
+  font-size: 14px;
+  color: var(--color-ink-muted);
+}
+
+.frame {
+  flex: none;
+  width: calc(var(--paper-w) * var(--sheet-scale));
+  height: calc(var(--paper-h) * var(--sheet-scale));
+}
+
+.sheet {
+  width: var(--paper-w);
+  height: var(--paper-h);
+  padding: var(--margin-y) var(--margin-x);
+  background: #ffffff;
+  transform: scale(var(--sheet-scale));
+  transform-origin: top left;
+  box-shadow:
+    0 0 0 1px rgb(28 26 23 / 0.07),
+    0 1px 2px rgb(28 26 23 / 0.08),
+    0 8px 24px -12px rgb(28 26 23 / 0.18);
+}
+
+.area {
+  position: relative;
+  display: grid;
+  grid-template-rows: 8mm minmax(0, 1fr) 7mm;
+  width: 170mm;
+  height: 236mm;
+  font-family: var(--font-sans);
+}
+
+/* The cover's text runs from the top of the type area to its foot. */
+.area[data-bare] .body {
+  grid-row: 1 / -1;
+  padding: 0;
+}
+
+/* ── Running head and folio, mirrored: title and folio on the outer edge ── */
+
+.head,
+.foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8mm;
+  font-size: 7.5pt;
+  line-height: 1.2;
+  color: var(--color-ink-muted);
+}
+
+.head {
+  border-bottom: 0.25mm solid var(--color-ink);
+  padding-bottom: 1.6mm;
+}
+
+.headTitle {
+  font-weight: 600;
+  color: var(--color-ink);
+  font-stretch: 108%;
+}
+
+.foot {
+  align-items: flex-end;
+}
+
+.folio {
+  min-width: 6mm;
+  font-size: 8.5pt;
+  font-weight: 600;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.area[data-side="recto"] .head,
+.area[data-side="recto"] .foot {
+  flex-direction: row-reverse;
+}
+
+.area[data-side="recto"] .folio {
+  text-align: right;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4mm;
+  font-weight: 600;
+  font-stretch: 108%;
+  color: var(--color-ink);
+}
+
+.mark svg {
+  width: 3.6mm;
+  height: 3.6mm;
+}
+
+/* ── The text area ──────────────────────────────────────────────────────── */
+
+.body {
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 5mm;
+  padding-bottom: 2mm;
+}
+
+/* One block of a printout: it never breaks across pages. */
+.block {
+  display: flow-root;
+}
+
+/* A block that starts a page starts at its top; a section opening there needs no rule of its own under the running head. */
+.body > .block:first-child > :first-child,
+.block[data-top] > :first-child {
+  margin-top: 0 !important;
+}
+
+.body > .block:first-child > [data-print-section]:first-child,
+.block[data-top] > [data-print-section]:first-child {
+  border-top-width: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Something too tall for its page: for whoever is making the printout. */
+.body[data-overflow] {
+  outline: 2px solid var(--color-rubric);
+  outline-offset: 2px;
+}
+
+/* ── The galley: every block in one column, measured to set the pages ──── */
+
+.galleyBox {
+  position: relative;
+  height: 0;
+  overflow: hidden;
+}
+
+.galley {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 170mm;
+  visibility: hidden;
+  pointer-events: none;
+  font-family: var(--font-sans);
+}
+
+.probe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+}
+
+.probe .body > div {
+  height: 100%;
+}
+
+/* ── Print: the pages alone ─────────────────────────────────────────────── */
+
+@media print {
+  :global(html:has([data-print-root])),
+  :global(html:has([data-print-root]) body) {
+    background: #ffffff !important;
+  }
+
+  .root {
+    min-height: 0;
+    background: none;
+  }
+
+  .toolbar,
+  .note,
+  .setting,
+  .galleyBox {
+    display: none !important;
+  }
+
+  .pages {
+    display: block;
+    padding: 0;
+  }
+
+  .frame {
+    width: auto;
+    height: auto;
+  }
+
+  .sheet {
+    width: auto;
+    height: auto;
+    padding: 0;
+    transform: none;
+    box-shadow: none;
+    background: none;
+  }
+
+  .area {
+    break-inside: avoid;
+    break-after: page;
+  }
+
+  .frame:last-child .area {
+    break-after: auto;
+  }
+
+  .body[data-overflow] {
+    outline: none;
+  }
+}

@@ -26,6 +26,7 @@
     "data": "npm run data:kjv && npm run data:rv1909 && npm run data:xrefs",
     "i18n": "tsx scripts/i18n.ts",
     "i18n:lock": "tsx scripts/i18n.ts lock",
+    "printouts": "tsx scripts/printouts.ts",
     "docs:studies": "tsx scripts/docs/studies.ts",
     "docs:shots": "tsx scripts/docs/shots.ts"
   },

@@ -16,6 +16,8 @@ first, then translated page by page (Spanish today, on the Reina-Valera 1909).
 - `npm run i18n` shows where every translation stands, with a ready prompt for each page or study
   not yet translated (`npm run i18n -- prompt <slug>` for one); `npm run i18n:lock -- es` records
   that the Spanish matches the current English
+- `npm run printouts` shows where every study's printout stands, with a ready prompt for each not made
+  or needing a look (`npm run printouts -- prompt <slug>` for one)
 - `npm run data:xrefs` rebuilds `public/data/xrefs` from OpenBible.info
 - `npm run docs:studies` regenerates the README's study gallery and `docs/STUDIES.md` from the
   registry; `npm run docs:shots` (site running) retakes the README cover and each live study's picture
@@ -42,7 +44,8 @@ Read `node_modules/next/dist/docs/` when unsure; this version differs from older
 ## Layout
 
 - `src/app` — routes only, kept thin. Hub at `/`, About at `/about`, reader at
-  `/read/[book]/[chapter]`, studies at `/studies/<slug>`, Translations at `/translations`.
+  `/read/[book]/[chapter]`, studies at `/studies/<slug>`, each study's printout at
+  `/studies/<slug>/print`, Translations at `/translations`, Printouts at `/printouts`.
   `src/app/es` holds the Spanish routes (`/es`, `/es/translations`): one thin file per translated page.
 - `src/i18n` — languages: `config.ts` (LOCALES, each one's Bible), `pages.ts` (which page is in which
   language), `messages/` (each translated surface's `en.ts` and `es.ts`), `locks/`, `status.ts`.
@@ -53,6 +56,9 @@ Read `node_modules/next/dist/docs/` when unsure; this version differs from older
 - `src/studies/<slug>/` — one feature folder per study (components, data, hooks).
   Every study is registered in `src/studies/registry.ts`.
 - `src/components/shell` — `StudyShell`, the shared pro-tool frame all studies use.
+- `src/print` — which studies have a printout (`printouts.ts`), their status and hand-off prompt;
+  `src/components/print` — the print kit every printout is built with (`PrintDocument`, `parts.tsx`,
+  `PrintCover`, `PrintBackPage`) and the Printouts page. The guide is `docs/PRINTING.md`.
 - `src/components/primitives` — small primitives (no shadcn; Radix via `radix-ui`). `src/components/bible` — `VerseText` and friends.
 - `src/lib/bible` — canon (66 books), references, versification, markup, loaders.
 - `public/data` — generated datasets. Never hand-edit; regenerate with `scripts/data`.
@@ -89,6 +95,17 @@ Read `node_modules/next/dist/docs/` when unsure; this version differs from older
   and why it matters to the reader; quote only exact KJV words, kept in data and tested.
 - A study's welcome card appears every time the study is launched, even for returning readers;
   never remember its dismissal ("A study's welcome card" in `docs/DESIGN.md`).
+- **Printouts** (`docs/PRINTING.md`). Every study gets a printout: the study set on pages, in
+  English only, to print and study beside the Bible. Printed together they make one book.
+  - A printout follows its study as its own piece of work. Build a new study without one, and end
+    your final message with the printout prompt (`npm run printouts -- prompt <slug>`) after the
+    translation prompts, so the user can start a new session for it.
+  - Make it with the print kit, from the study's own data, quoting the KJV only from the data. Open
+    with `PrintCover` and end with `PrintBackPage` (the project's name and the dedication: the glory is
+    God's alone, the work carries no one's name). Design it for the study, with as many pages as it
+    needs, and check every page on Letter and A4.
+  - List it in `PRINTOUTS` (`src/print/printouts.ts`) with `made`; when the study's `updated` passes
+    that date, the Printouts page marks it "Needs a look" until it is brought in step.
 - Contribute links (GitHub issue forms in `.github/ISSUE_TEMPLATE`) are built in
   `src/lib/contribute.ts`; keep their field ids in step with the forms.
 - **Languages** (`docs/TRANSLATING.md`). English is the source; other languages are separate work:

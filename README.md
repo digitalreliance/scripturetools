@@ -35,7 +35,10 @@ Every study is its own small app with the same frame: an outline on the left,
 the picture in the middle, the verses and details on the right. It works on a
 computer or an iPad, by mouse, keyboard or touch, and an iPad can keep it on its
 home screen. The site saves itself to your device on your first visit, so every
-study still opens without a connection. On a phone you can browse every study
+study still opens without a connection. Every study also has a
+[printout](https://scripturetools.vercel.app/printouts): the study set on pages
+to print and study beside your Bible, with its passages in full and room for
+notes. Printed together, the printouts make one book. On a phone you can browse every study
 and send one to a bigger screen. You can search for any study, book or verse from anywhere with
 <kbd>⌘K</kbd>, and every view has a link you can share.
 
@@ -139,6 +142,7 @@ npm run data:kjv     # the King James Version from eBible.org
 npm run data:rv1909  # the Reina-Valera 1909 (Spanish) from eBible.org
 npm run data:xrefs   # cross references from OpenBible.info
 npm run i18n         # where every translation stands
+npm run printouts    # where every study's printout stands
 ```
 
 </details>
@@ -159,6 +163,7 @@ src/studies      one folder per study, and the registry that lists them all
 src/components   the study frame, the index page, verse text, the ⌘K palette
 src/lib          the canon, references, data loaders, site settings
 src/i18n         languages: each translated page's words, book names, translation status
+src/print        printouts: which studies have one, and where each stands
 public/sw.js     the service worker that keeps the site for offline reading
 public/data      generated datasets (never edited by hand)
 scripts/data     the pipelines that build them
@@ -172,6 +177,7 @@ Read next:
 - [docs/DESIGN.md](docs/DESIGN.md): principles, colour, type, layout, motion, writing
 - [docs/data/](docs/data/): where each dataset comes from, its licence and how it's processed
 - [docs/TRANSLATING.md](docs/TRANSLATING.md): how pages are translated and kept in step with the English
+- [docs/PRINTING.md](docs/PRINTING.md): how each study's printout is made, so together they make one book
 - [CLAUDE.md](CLAUDE.md): conventions for working in the code (also read by AI coding tools)
 
 </details>

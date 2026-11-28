@@ -17,6 +17,7 @@ export const es: Translation<typeof en> = {
     about: "Acerca de",
     sources: "Fuentes",
     translations: "Traducciones",
+    printouts: "Para imprimir",
     contribute: "Colaborar",
     reportMistake: "Reportar un error",
     xComingSoon: "{name} en X, próximamente",

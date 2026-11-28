@@ -115,8 +115,8 @@ single accented word inside a headline, no `→` glued to button text, no
   palette). Planned studies appear as compact contents rows. Hierarchy comes from
   status, not from identical cards.
 - The pages end with the hub's only footer, one quiet row: the wordmark (back to the cover), All studies,
-  About, Sources (`/sources`, every credit), Translations (`/translations`), Contribute, Report a
-  mistake, then X and GitHub, the copyright and *Soli Deo Gloria* (linked to Psalm 115:1, the verse
+  About, Sources (`/sources`, every credit), Translations (`/translations`), Printouts
+  (`/printouts`), Contribute, Report a mistake, then X and GitHub, the copyright and *Soli Deo Gloria* (linked to Psalm 115:1, the verse
   in the page's Bible as its title). In a window too narrow for one row, X, GitHub and the copyright
   wrap to a second row, right-aligned; below 1024 px the links wrap too, each whole; links never
   break mid-phrase. The About page ends with the
@@ -308,8 +308,8 @@ Under 1024 px the same frame rearranges (see **Desk and iPad**): the outline
 slides over the canvas and the inspector moves beneath it.
 
 The top bar always ends with the **language menu**, **About** (when the study
-passes one; see below), **Share** and **Contribute**, before the inspector
-toggle. The language menu names the study's language (only its mark under
+passes one; see below), **Share**, **Print** (once the study has a printout;
+see **Printouts** below) and **Contribute**, before the inspector toggle. The language menu names the study's language (only its mark under
 1024 px) and lists every language: the ones the study is translated into lead
 there, on the same view; the others say "Not translated yet". Share sends a link to the exact view, hash included: the
 share sheet under a finger, the clipboard elsewhere. **Contribute** is
@@ -404,6 +404,34 @@ they are reading and never be stranded:
   On a phone the English column, the same in every row, steps aside. Below
   the table: the Bible each language quotes, how translation works, and how to
   help.
+
+## Printouts
+
+Every study has a printout (`docs/PRINTING.md`): the study set on pages, to
+print and study beside the Bible. Printed together the printouts make one
+book, so they share one design, the site's own carried onto paper:
+
+- **One page.** A type area of 170 × 236 mm on Letter or A4: a running head
+  (the study's title on the outer edge, the section on the inner, over an ink
+  rule), the text, and a folio (the page number on the outer edge, the
+  project's mark on the inner), mirrored left and right as in a book.
+- **One cover, one back.** Every printout opens with the same cover (the
+  project and category, the title set large, a sentence, the study's picture,
+  labelled facts, the contents with page numbers, how to use it beside a
+  Bible, the study's address) and ends with the same back page: lines for
+  notes, then the colophon with *Soli Deo Gloria* and Psalm 115:1. An even
+  number of pages, so each starts on a new sheet when printed on both sides.
+- **Type.** Archivo and Libre Baskerville as on screen, set in points: body
+  9–9.5 pt, nothing under 6.5 pt. Section openings at 17 pt, wide.
+- **Ink.** Black on white; colour only for data, always beside a letter or
+  label so it survives a black-and-white printer; shared words underlined,
+  not only tinted. Hairlines of 0.2 mm that a home printer keeps. No shadows.
+- **For a pencil.** Tick boxes beside what a student reads, a line for notes
+  beside each item, pages of ruled lines at the back.
+- **On screen** the pages lie on a desk (`paper-sunk`) under a bar: back to
+  the study, the page count, Letter or A4, All printouts, and Print, the bar's
+  one filled button. The pages scale to the window. A study's top bar offers
+  its printout with a printer icon, beside Share.
 
 ## Motion
 

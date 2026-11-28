@@ -51,15 +51,17 @@ src/
     about/             the About page
     sources/           every study's sources and licences (from the registry)
     translations/      which pages are in which language (from src/i18n)
+    printouts/         every study's printout, in book order, and where each stands (from src/print)
     es/                the Spanish routes: /es, /es/translations, later /es/studies/<slug>
     read/…             (next) the KJV reader, 1,189 prerendered chapter pages
-    studies/<slug>/    one route per study
+    studies/<slug>/    one route per study, and print/ for its printout
   studies/
     registry.ts        the catalogue: every study, its category, status, palette
     palettes.ts        study identities (CSS-variable palettes)
-    <slug>/            a study's own components, data and hooks
+    <slug>/            a study's own components, data and hooks; print/ its printout
   components/
     shell/             StudyShell: the frame every study shares
+    print/             the print kit every printout is built with, and the Printouts page
     hub/               the index page, and the site's navigation and footer
     about/             the About page: its opening figure, sections and scroll choreography
     hub/               the index page
@@ -75,8 +77,10 @@ src/
     routes.ts          every internal URL, in every language (localizedHref)
   i18n/                languages: locales, each translated surface's messages, book names,
                        the record of the English each translation came from, and its status
+  print/               printouts: which studies have one, the day each was made, their status
 scripts/data/          dataset pipelines
 scripts/i18n.ts        npm run i18n: where translations stand; i18n:lock records them
+scripts/printouts.ts   npm run printouts: where printouts stand, and the prompt for each to make
 public/data/           generated datasets
 public/sw.js           the service worker: offline reading
 docs/                  this file, DESIGN.md, data/ (sources and licences)
@@ -114,7 +118,9 @@ A study (micro-app) is a feature folder plus a thin route. To add one:
    whether planned studies are listed at all.)
 8. Leave translation for its own piece of work: build the study in English only, and end
    with the prompt that hands it to a new session (`npm run i18n -- prompt <slug>`). See
-   **Languages** below and `docs/TRANSLATING.md`.
+   **Languages** below and `docs/TRANSLATING.md`. Leave its printout for its own piece of
+   work too, and end with that prompt as well (`npm run printouts -- prompt <slug>`); see
+   **Printouts** below and `docs/PRINTING.md`.
 9. Later, when a change is worth a second look (a new view, more data, not a fix), set
    `updated` to that day. The hub's carousel shows the `SITE.recentStudyCount` (five) most
    recently released or updated studies, newest first (`recentStudies` in the registry).
@@ -261,6 +267,26 @@ The full guide is [TRANSLATING.md](TRANSLATING.md).
 - **Offline and phones.** The offline copy keeps each kept page in every
   language it is translated into, and the phone pages include their
   translations.
+
+## Printouts
+
+Every study gets a printout, in English: the study set on pages to print and
+study beside the Bible, made after the study as a piece of work of its own.
+The full guide is [PRINTING.md](PRINTING.md).
+
+- **Addresses.** `/studies/<slug>/print` for each printout, `/printouts` for all
+  of them in book order (the order of the index), with where each stands.
+- **The kit.** `src/components/print`: `PrintDocument` measures a printout's
+  blocks in the browser once the fonts are in and sets them into pages of one
+  type area (170 × 236 mm) that fits Letter and A4 alike; `parts.tsx`,
+  `PrintCover` and `PrintBackPage` give every printout the same type, cover and
+  colophon, so printed together they make one book. Each printout is a server
+  component in `src/studies/<slug>/print/` built from the study's own data.
+- **Staying in step.** `PRINTOUTS` (`src/print/printouts.ts`) records the day
+  each printout was made; `src/print/status.ts` compares it with the study's
+  `updated` date, for `npm run printouts`, the Printouts page and the tests.
+- **On phones.** Printouts and the Printouts page are phone pages: the pages
+  scale to the screen, so a phone can print one or save it as a PDF.
 
 ## Budgets
 

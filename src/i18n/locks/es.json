@@ -146,6 +146,7 @@
     "footer.copyright": "© {year} {name}. Free and open source.",
     "footer.github": "{name} on GitHub",
     "footer.label": "Footer",
+    "footer.printouts": "Printouts",
     "footer.reportMistake": "Report a mistake",
     "footer.sources": "Sources",
     "footer.translations": "Translations",
